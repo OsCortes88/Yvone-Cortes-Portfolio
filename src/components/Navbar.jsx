@@ -6,7 +6,8 @@ const links = [
   // { to: "/projects", label: "Projects" },
   // { to: "/about", label: "About" },
 ];
-const contact = { to: "/contact", label: "Get in touch" };
+// Re-enable with the "Get in touch" button below once the Contact page exists
+// const contact = { to: "/contact", label: "Get in touch" };
 
 const pageTitles = {
   "/": "Home",
@@ -21,12 +22,18 @@ const focusRing =
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const { pathname } = useLocation();
+  const [prevPathname, setPrevPathname] = useState(pathname);
 
-  // Update the tab title, and close the mobile menu whenever the route changes
+  // Close the mobile menu whenever the route changes (during render, not in an effect)
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setIsOpen(false);
+  }
+
+  // Update the tab title whenever the route changes
   useEffect(() => {
     const pageName = pageTitles[pathname] ?? "Projects";
     document.title = `${pageName} - Yvone Cortes`;
-    setIsOpen(false);
   }, [pathname]);
 
   // Close the mobile menu on Escape
@@ -46,9 +53,9 @@ export default function Navbar() {
       focusRing,
     ].join(" ");
 
-  const contactStyles =
-    `inline-flex items-center justify-center rounded-full bg-brand px-5 py-2.5 ` +
-    `font-semibold text-white transition-colors hover:bg-brand-hover ${focusRing}`;
+  // const contactStyles =
+  //   `inline-flex items-center justify-center rounded-full bg-brand px-5 py-2.5 ` +
+  //   `font-semibold text-white transition-colors hover:bg-brand-hover ${focusRing}`;
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-line bg-paper/95 backdrop-blur-sm text-ink">

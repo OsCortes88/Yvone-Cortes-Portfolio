@@ -1,11 +1,5 @@
 import { useRef, useEffect, useState } from "react";
-
-export const SLIDE_FROM = {
-  left: "-translate-x-10",
-  right: "translate-x-10",
-  bottom: "translate-y-10",
-  top: "-translate-y-10",
-};
+import { SLIDE_FROM } from "../data/slideDirections";
 
 export default function Reveal({
   children,
