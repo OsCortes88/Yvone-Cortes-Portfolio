@@ -13,7 +13,7 @@ export default function Testimonials() {
             key={endorser.name || index}
             endorserName={endorser.name}
             endorserProfilePic={endorser.profilePic}
-            endorserPosition={endorser.positon}
+            endorserPosition={endorser.position}
             review={endorser.review}
           />
         ))}
