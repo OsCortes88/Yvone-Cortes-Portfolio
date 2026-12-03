@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer className="p-10 bg-black text-white border-t border-t-zinc-700">
+    <footer className="p-10 border-b border-line bg-paper/95 backdrop-blur-sm">
       <div className="flex flex-col items-center gap-10">
         <div className="flex flex-col sm:flex-row gap-10">
           {/* Socials */}
