@@ -2,6 +2,19 @@
 @import url("https://fonts.googleapis.com/css2?family=Trocchi&display=swap");
 @import "tailwindcss";
 
+@theme {
+  --font-display: "Shadows Into Light Two", cursive;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --color-brand: #4f53be; /* buttons, links */
+  --color-brand-hover: #3a3d99;
+  --color-periwinkle: #6b6fd6; /* icons, decoration */
+  --color-peach: #f2a886; /* badges, highlights */
+  --color-ink: #23213a;
+  --color-ink-muted: #555270;
+  --color-paper: #f8f7fd;
+  --color-line: #e1dfef;
+}
 html {
   color: black;
 }
@@ -27,7 +40,7 @@ p {
 }
 
 .shadow-into-light {
-  font-size: 20px;
+  /* font-size: 20px; */
   font-family: "Shadows Into Light", cursive;
   font-weight: 400;
   font-style: normal;
