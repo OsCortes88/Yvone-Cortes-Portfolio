@@ -17,8 +17,10 @@ export default function TestimonialCard({
       </div>
       <div className="flex flex-col gap-5">
         <div className="flex flex-col items-center lg:items-start text-center lg:text-left gap-1">
-          <h1 className="font-bold text-lg">{endorserName}</h1>
-          <h2 className="text-gray-600">{endorserPosition}</h2>
+          <h3 className="shadow-into-light text-5xl">{endorserName}</h3>
+          <p className="shadow-into-light text-2xl text-gray-600">
+            {endorserPosition}
+          </p>
         </div>
         <div className="flex flex-col p-2 rounded-2xl bg-gray-200">
           <Quote fill="black" stroke="1" className="rotate-180 w-5 h-5" />

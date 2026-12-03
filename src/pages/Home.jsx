@@ -16,9 +16,9 @@ export default function Home() {
         <div className="flex flex-col p-5 mx-10 max-w-2xl rounded-2xl">
           <div className="flex flex-col items-center justify-center text-white">
             <h1 className="text-center">Yvone Cortes</h1>
-            <h2 className="text-center">
+            <p className="shadow-into-light text-2xl text-center">
               Video Editor | Mentor | Content Creator
-            </h2>
+            </p>
           </div>
         </div>
       </header>
@@ -37,7 +37,7 @@ export default function Home() {
             </div>
 
             <div className="flex flex-col gap-4">
-              <h1 className="text-center text-2xl font-bold">Hello!</h1>
+              <h2 className="text-center text-5xl">Hello!</h2>
               <p>
                 I am Yvone Cortes, a first-gen video editor looking to create an
                 impact in my community, one edit at a time.
@@ -68,9 +68,9 @@ export default function Home() {
         </section>
 
         <section id="myWork" className="flex flex-col py-8 md:p-8 gap-5 w-full">
-          <h1 className="text-center">My Work</h1>
+          <h2 className="text-center text-5xl">My Work</h2>
           <div
-            hidden="true"
+            hidden
             className="flex flex-col md:flex-row justify-evenly items-center gap-4 md:gap-0"
           >
             <Link

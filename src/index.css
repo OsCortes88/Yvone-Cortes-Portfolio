@@ -15,28 +15,31 @@
   --color-paper: #f8f7fd;
   --color-line: #e1dfef;
 }
-html {
-  color: black;
-}
+/* In @layer base so Tailwind utilities (text-5xl, etc.) can override these */
+@layer base {
+  html {
+    color: black;
+  }
 
-h1 {
-  font-size: 48px;
-  font-family: "Shadows Into Light", cursive;
-  font-weight: 400;
-  font-style: normal;
-}
+  h1 {
+    font-size: 48px;
+    font-family: "Shadows Into Light", cursive;
+    font-weight: 400;
+    font-style: normal;
+  }
 
-h2 {
-  font-size: 24px;
-  font-family: "Shadows Into Light", cursive;
-  font-weight: 200;
-  font-style: normal;
-}
+  h2 {
+    font-size: 24px;
+    font-family: "Shadows Into Light", cursive;
+    font-weight: 200;
+    font-style: normal;
+  }
 
-p {
-  font-family: "Trocchi", serif;
-  font-weight: 400;
-  font-style: normal;
+  p {
+    font-family: "Trocchi", serif;
+    font-weight: 400;
+    font-style: normal;
+  }
 }
 
 .shadow-into-light {
