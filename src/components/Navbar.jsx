@@ -1,102 +1,130 @@
 import { useState, useEffect } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 
-const navItems = {
+const links = [
+  { to: "/", label: "Home" },
+  // { to: "/projects", label: "Projects" },
+  // { to: "/about", label: "About" },
+];
+const contact = { to: "/contact", label: "Get in touch" };
+
+const pageTitles = {
   "/": "Home",
-  // "/projects": "Projects",
-  // "/filmography": "Filmography",
-  // "/about": "About",
+  "/projects": "Projects",
+  "/about": "About",
+  "/contact": "Contact",
 };
+
+const focusRing =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const { pathname } = useLocation();
 
+  // Update the tab title, and close the mobile menu whenever the route changes
   useEffect(() => {
-    const pageName = navItems[pathname] || "Home";
+    const pageName = pageTitles[pathname] ?? "Projects";
     document.title = `${pageName} - Yvone Cortes`;
+    setIsOpen(false);
   }, [pathname]);
 
+  // Close the mobile menu on Escape
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e) => e.key === "Escape" && setIsOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen]);
+
   const linkStyles = ({ isActive }) =>
-    isActive
-      ? "py-2 px-4 text-center border border-white rounded-md text-white transition-colors block md:inline-block"
-      : "py-2 px-4 text-center text-zinc-300 hover:text-white transition-colors block md:inline-block";
+    [
+      "block md:inline-block py-2 transition-colors border-b-3",
+      isActive
+        ? "text-ink border-peach"
+        : "text-ink-muted border-transparent hover:text-ink",
+      focusRing,
+    ].join(" ");
+
+  const contactStyles =
+    `inline-flex items-center justify-center rounded-full bg-brand px-5 py-2.5 ` +
+    `font-semibold text-white transition-colors hover:bg-brand-hover ${focusRing}`;
 
   return (
-    <nav className="sticky top-0 z-50 w-full bg-black/95 backdrop-blur-sm border-b border-zinc-700 text-white">
-      <div className="px-4 md:px-10 py-3 flex items-center justify-between">
-        {/* Logo */}
-        <NavLink to="/" onClick={() => setIsOpen(false)}>
+    <nav className="sticky top-0 z-50 w-full border-b border-line bg-paper/95 backdrop-blur-sm text-ink">
+      <div className="mx-auto max-w-300 px-5 md:px-10 py-3 flex items-center justify-between">
+        {/* Logo + wordmark */}
+        <NavLink
+          to="/"
+          className={`flex items-center gap-3 min-h-11 rounded-md ${focusRing}`}
+        >
           <img
-            className="object-cover h-8 md:h-10"
-            src="icons/YCVisuals.png"
-            alt="Logo"
+            className="h-10 w-10 rounded-lg object-cover"
+            src={`${import.meta.env.BASE_URL}icons/YCVisuals.png`}
+            alt=""
           />
+          <span className="shadow-into-light text-2xl md:text-[26px] leading-none">
+            Yvone Cortes
+          </span>
         </NavLink>
 
-        {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-4 lg:gap-6">
-          {Object.entries(navItems).map(([path, name]) => (
-            <NavLink key={path} to={path} className={linkStyles}>
-              {name}
+        {/* Desktop links */}
+        <div className="hidden md:flex items-center gap-7 text-[15px]">
+          {links.map(({ to, label }) => (
+            <NavLink key={to} to={to} className={linkStyles}>
+              {label}
             </NavLink>
           ))}
+          {/* <NavLink to={contact.to} className={contactStyles}>
+            {contact.label}
+          </NavLink> */}
         </div>
 
-        {/* Mobile Hamburger Button */}
+        {/* Mobile hamburger */}
         <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden p-2 rounded-md text-zinc-300 hover:text-white hover:bg-zinc-800 focus:outline-none transition-colors"
-          aria-label="Toggle navigation menu"
+          type="button"
+          onClick={() => setIsOpen((o) => !o)}
+          className={`md:hidden flex h-11 w-11 items-center justify-center rounded-lg text-ink transition-colors hover:bg-line ${focusRing}`}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
+          aria-controls="mobile-menu"
         >
           <svg
-            className={`w-6 h-6 transition-transform duration-300 ${
-              isOpen ? "rotate-90" : "rotate-0"
-            }`}
+            className={`h-5 w-5 transition-transform duration-300 ${isOpen ? "rotate-90" : ""}`}
             fill="none"
             stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             {isOpen ? (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
+              <path d="M6 18L18 6M6 6l12 12" />
             ) : (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16M4 18h16"
-              />
+              <path d="M4 7h16M4 12h16M4 17h16" />
             )}
           </svg>
         </button>
       </div>
 
-      {/* Animated Mobile Dropdown Menu */}
+      {/* Animated mobile dropdown */}
       <div
+        id="mobile-menu"
+        inert={!isOpen}
         className={`md:hidden grid transition-all duration-300 ease-in-out ${
-          isOpen
-            ? "grid-rows-[1fr] opacity-100 border-t border-zinc-800"
-            : "grid-rows-[0fr] opacity-0 border-t border-transparent pointer-events-none"
+          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         }`}
       >
         <div className="overflow-hidden">
-          <div className="px-4 pt-2 pb-4 bg-black flex flex-col gap-2">
-            {Object.entries(navItems).map(([path, name]) => (
-              <NavLink
-                key={path}
-                to={path}
-                onClick={() => setIsOpen(false)}
-                className={linkStyles}
-              >
-                {name}
+          <div className="flex flex-col text-center gap-1 border-t border-line bg-paper px-5 pt-2 pb-5">
+            {links.map(({ to, label }) => (
+              <NavLink key={to} to={to} className={linkStyles}>
+                {label}
               </NavLink>
             ))}
+            {/* <NavLink to={contact.to} className={`${contactStyles} mt-3 w-full`}>
+              {contact.label}
+            </NavLink> */}
           </div>
         </div>
       </div>
