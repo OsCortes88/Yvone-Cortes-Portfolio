@@ -3,7 +3,7 @@ import { NavLink, useLocation } from "react-router-dom";
 
 const links = [
   { to: "/", label: "Home" },
-  // { to: "/projects", label: "Projects" },
+  { to: "/projects", label: "Projects" },
   // { to: "/about", label: "About" },
 ];
 // Re-enable with the "Get in touch" button below once the Contact page exists
