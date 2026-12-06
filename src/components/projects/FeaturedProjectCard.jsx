@@ -13,7 +13,7 @@ export default function FeaturedProjectCard({
   variant = "compact",
 }) {
   const isLead = variant === "lead";
-  const chips = [genreLabel, project.role, ...(project.tags ?? [])].filter(
+  const chips = [ project.role, ...(project.tags ?? [])].filter(
     Boolean,
   );
 
@@ -29,21 +29,23 @@ export default function FeaturedProjectCard({
         priority={isLead}
       />
 
-      {isLead ? (
-        <ul className="flex flex-wrap gap-2 text-xs text-ink-muted" aria-label="Project details">
-          {chips.map((chip) => (
-            <li key={chip} className="rounded-full border border-[#C9C6E2] px-2.5 py-1">
-              {chip}
-            </li>
-          ))}
-        </ul>
-      ) : (
+      {
         genreLabel && (
-          <p className="font-mono text-[11px] md:text-xs uppercase text-brand">
-            {genreLabel}
-          </p>
+          <span className="flex flex-row items-center gap-2">
+            <p className="font-mono  text-[11px] md:text-xs uppercase text-brand">
+              {genreLabel} -
+            </p>
+            
+            <ul className="flex flex-wrap gap-2 text-xs text-ink-muted" aria-label="Project details">
+              {chips.map((chip) => (
+                <li key={chip} className="rounded-full border border-[#C9C6E2] px-2.5 py-1">
+                  {chip}
+                </li>
+              ))}
+            </ul>
+          </span>
         )
-      )}
+      }
 
       <h3
         className={`font-sans font-bold leading-tight ${
@@ -68,11 +70,11 @@ export default function FeaturedProjectCard({
         </p>
       )}
 
-      {isLead && (
-        <span aria-hidden="true" className="font-semibold text-brand group-hover:text-brand-hover">
-          View case study →
-        </span>
-      )}
+      <span aria-hidden="true" className={`font-semibold text-brand group-hover:text-brand-hover ${
+          isLead ? "" : "hidden lg:block text-sm"
+        }`}>
+        View Project →
+      </span>
     </article>
   );
 }

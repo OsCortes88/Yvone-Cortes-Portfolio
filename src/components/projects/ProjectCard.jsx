@@ -34,8 +34,8 @@ export default function ProjectCard({ project }) {
         )}
         <Link
           to={projectPath(project.slug)}
-          className="mt-auto self-start py-1.5 text-[13px] font-semibold text-brand outline-none after:absolute after:inset-0 after:content-[''] group-hover:text-brand-hover md:mt-2 md:rounded-full md:border md:border-brand md:px-4 md:py-2.5 md:text-sm"
-        >
+          className="mt-auto self-start py-1.5 text-[13px] font-semibold text-brand outline-none after:absolute after:inset-0 after:content-[''] md:mt-2 md:rounded-full md:border md:border-brand md:px-4 md:py-2.5 md:text-sm bg-linear-to-r from-brand-hover to-brand-hover bg-size-[0%_100%] bg-left bg-no-repeat transition-[background-size,color] duration-300 ease-out group-hover:bg-size-[100%_100%] group-hover:text-paper"
+>
           Learn more<span className="sr-only"> about {project.title}</span>
           <span aria-hidden="true"> →</span>
         </Link>

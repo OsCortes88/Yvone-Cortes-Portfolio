@@ -30,14 +30,11 @@ export default function Projects() {
           }}
         >
           <div className="mx-auto max-w-300 px-5 py-12 md:px-10 md:pt-24 md:pb-22">
-            <p aria-hidden="true" className="font-mono text-xs tracking-[0.08em] text-[#FFE3D6] md:text-[13px]">
-              00:00:00:01 — PROJECTS
-            </p>
             <h1
               id="projects-heading"
               className="shadow-into-light my-3 text-[52px] leading-[1.05] md:my-4 md:text-[80px]"
             >
-              Selected work
+              Projects
             </h1>
             <p className="max-w-155 font-sans text-[15px] leading-relaxed text-white/90 md:text-lg">
               Video editor focused on film and entertainment: short films, music
