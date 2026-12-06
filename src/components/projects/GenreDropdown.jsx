@@ -62,7 +62,7 @@ export default function GenreDropdown({ genre, projects, isOpen, onToggle }) {
             // Phone: vertical list, capped height, scrolls down.
             // md+: one row that scrolls sideways (snaps card by card).
             // p-1 keeps focus outlines from being clipped by the overflow.
-            <div className="max-h-104 overflow-y-auto overscroll-contain p-1 pb-6 md:max-h-none md:snap-x md:snap-mandatory md:scroll-pl-16 md:overflow-x-auto md:overflow-y-hidden md:pb-8 md:pl-16">
+            <div className="max-h-104 overflow-y-auto md:overscroll-x-contain p-1 pb-6 md:max-h-none md:snap-x md:snap-mandatory md:scroll-pl-16 md:overflow-x-auto md:overflow-y-hidden md:pb-8 md:pl-16">
               <ul className="grid gap-3 md:flex md:gap-5">
                 {projects.map((project) => (
                   <li key={project.slug} className="md:w-72 md:shrink-0 md:snap-start">
