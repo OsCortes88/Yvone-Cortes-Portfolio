@@ -1,10 +1,18 @@
-// Project data for the Projects page (and the Project detail page later).
-// TODO: fill these in once Yvone sends the content.
+import {
+  Aperture,
+  Clapperboard,
+  Mic,
+  Music,
+  Scissors,
+  Layers,
+  Ticket,
+} from "lucide-react";
 
 /**
  * @typedef {Object} Genre
  * @property {string} id     URL-safe id, e.g. "music-videos". Used as `Project.genre`.
  * @property {string} label  Display name, e.g. "Music Videos".
+ * @property {import("lucide-react").LucideIcon} [icon]  Any lucide-react icon (lucide.dev/icons). Falls back to a film icon.
  */
 
 /**
@@ -25,13 +33,13 @@
 
 /** @type {Genre[]} Order here = order of the dropdowns on the page. */
 export const genres = [
-  { id: "short-films", label: "Short Films" },
-  { id: "film-cuts", label: "Film Cuts" },
-  { id: "interviews", label: "Interviews" },
-  { id: "event-recaps", label: "Event Recaps" },
-  { id: "music-videos", label: "Music Videos" },
-  { id: "non-narrative", label: "Non-Narrative" },
-  { id: "graphics", label: "Graphics" }
+  { id: "short-films", label: "Short Films", icon: Clapperboard },
+  { id: "film-cuts", label: "Film Cuts", icon: Scissors },
+  { id: "interviews", label: "Interviews", icon: Mic },
+  { id: "event-recaps", label: "Event Recaps", icon: Ticket },
+  { id: "music-videos", label: "Music Videos", icon: Music },
+  { id: "non-narrative", label: "Non-Narrative", icon: Aperture },
+  { id: "graphics", label: "Motion Graphics", icon: Layers }
 ];
 
 /** @type {Project[]} */

@@ -9,11 +9,10 @@ export default function GenreAccordion({ genres, projectsByGenre }) {
 
   return (
     <div>
-      {genres.map((genre, i) => (
+      {genres.map((genre) => (
         <GenreDropdown
           key={genre.id}
           genre={genre}
-          number={i + 1}
           projects={projectsByGenre[genre.id] ?? []}
           isOpen={openId === genre.id}
           onToggle={() => toggle(genre.id)}
