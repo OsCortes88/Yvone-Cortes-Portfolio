@@ -3,9 +3,10 @@ import FeaturedProjects from "../components/projects/FeaturedProjects";
 import GenreAccordion from "../components/projects/GenreAccordion";
 import { genres, projects } from "../data/projects";
 import { groupByGenre } from "../utils/projectHelpers";
+import { getFeaturedProjects } from "../utils/projectHelpers";
 
 // Data is static, so derive once at module level instead of every render.
-const featuredProjects = projects.filter((p) => p.featured);
+const featuredProjects = getFeaturedProjects(projects);
 const projectsByGenre = groupByGenre(projects);
 const genreLabels = Object.fromEntries(genres.map((g) => [g.id, g.label]));
 

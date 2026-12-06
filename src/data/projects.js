@@ -27,8 +27,9 @@ import {
  * @property {string}   [thumbnail] Custom thumbnail URL. Overrides the YouTube thumbnail.
  * @property {string}   [badge]     Optional highlight, e.g. "Award winner".
  * @property {string[]} [tags]      Optional chips, e.g. ["CSUMB Capstone"].
- * @property {boolean}  [featured]  true = shown in the Featured section.
- *                                  The first featured project gets the large card.
+ * @property {number|boolean}  [featured]  Rank in the Featured section:
+ *                                  1 = main (large) spot, 2, 3… = side cards.
+ *                                  `true` still works and goes after the ranked ones.
  */
 
 /** @type {Genre[]} Order here = order of the dropdowns on the page. */
@@ -45,7 +46,7 @@ export const genres = [
 /** @type {Project[]} */
 export const projects = [
   // Short Films
-  {slug: "when-you-hear-hoofbeats", title: "​When You Hear Hoofbeats", genre: "short-films", role: "Editor", year: 2024, blurb: "Logan, a 19-year-old college student, navigates unexpected news. As my college capstone project, it was an honor to work with Jasmyn Ramirez, the writer and director of this thoughtful short film. Alongside a wonderful and supportive team, we created a story that captures the impact a disease has on anyone, whether old or young.  Please check out Jasmyn's YouTube Channel for more great content!", youtubeId: "wTbm5oE6i_Y", featured: true},
+  {slug: "when-you-hear-hoofbeats", title: "​When You Hear Hoofbeats", genre: "short-films", role: "Editor", year: 2024, blurb: "Logan, a 19-year-old college student, navigates unexpected news. As my college capstone project, it was an honor to work with Jasmyn Ramirez, the writer and director of this thoughtful short film. Alongside a wonderful and supportive team, we created a story that captures the impact a disease has on anyone, whether old or young.  Please check out Jasmyn's YouTube Channel for more great content!", youtubeId: "wTbm5oE6i_Y", featured: 1},
   {slug: "self-talk-short-film", title: "Self Talk - (Short Film)", genre: "short-films", role: "Editor", year: 2021, blurb: "​Being stuck in her set routine, Amber loses her purpose and sense of self. Feeling lost, she ends up in a conversation with her more positive self. Both have a deep conversation that guides Amber into finding the way out of her melancholic feeling.​", youtubeId: "KDKss_XFwFg"},
   {slug: "self-talk-trailer", title: "Self Talk - (Trailer)", genre: "short-films", role: "Editor", year: 2021, blurb: "​​This is a trailer for my short film, Self Talk", youtubeId: "arY3SOg9BfM"},
   
@@ -66,11 +67,11 @@ export const projects = [
 
   
   // Music Videos
-  {slug: "bo-burnham-goodbye", title: "Bo Burnham - Goodbye", genre: "music-videos", role: "Editor", year: 2023, blurb: "​Music video of Bo Burnham's song Goodbye. Clips used from the documentary Koyaanisqatsi (1982). ", youtubeId: "bWYpOacWDCk", featured: true},
+  {slug: "bo-burnham-goodbye", title: "Bo Burnham - Goodbye", genre: "music-videos", role: "Editor", year: 2023, blurb: "​Music video of Bo Burnham's song Goodbye. Clips used from the documentary Koyaanisqatsi (1982). ", youtubeId: "bWYpOacWDCk", featured: 3},
   {slug: "october-alessia-cara", title: "October - Alessia Cara", genre: "music-videos", role: "Editor", year: 2023, blurb: "​A music video for Alessia Cara song, October. All the footage was captured and edited by Yvone.​", youtubeId: "pPa_CF7Q6_w"},
   
   // Non-Narrative
-  {slug: "nest-mug", title: "Nest Mug", genre: "non-narrative", role: "Editor", year: 2026, blurb: "We present to you, the NEST Mug! This is a fictional ad for the DigitalNEST mug.", youtubeId: "PNnwrXcaEE8", featured: true},
+  {slug: "nest-mug", title: "Nest Mug", genre: "non-narrative", role: "Editor", year: 2026, blurb: "We present to you, the NEST Mug! This is a fictional ad for the DigitalNEST mug.", youtubeId: "PNnwrXcaEE8", featured: 2, tags: ["Cinematographer", "Actress"]},
   {slug: "while-standing", title: "​While Standing", genre: "non-narrative", role: "Editor", year: 2022, blurb: "​A non-narrative film made with stock footage found on Pexels. ​​", youtubeId: "vpZ_pw4yFXI"},
   {slug: "warrior-on-the-run", title: "​Warrior on the Run", genre: "non-narrative", role: "Editor", year: 2022, blurb: '​n inspiration book: a possible film/ TV show with a collection of images. ​Logline: "When an apocalyptic warrior girl snaps to our reality, it is up to a middle-aged lonely lumberjack to confront the authorities from the present and future that are hunting her.”​', youtubeId: "f98G8l779Y0"},
   {slug: "the-possibilities-radio-show", title: "The Possibilities Radio Show", genre: "non-narrative", role: "Editor", year: 2022, blurb: "​​​A radio show that was created for an Audio Production class. This is a fictional show with a show and an advertisement.", youtubeId: "E02GZcwC7UU"},

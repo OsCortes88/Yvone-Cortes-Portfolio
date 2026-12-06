@@ -23,6 +23,15 @@ export const groupByGenre = (projects) =>
     return acc;
   }, {});
 
+  /** Ranked first (1 = main spot), then any `featured: true` in list order. */
+const featuredRank = ({ featured }) =>
+  typeof featured === "number" ? featured : Infinity;
+
+export const getFeaturedProjects = (projects) =>
+  projects
+    .filter((p) => p.featured)
+    .sort((a, b) => featuredRank(a) - featuredRank(b) || 0);
+
 /** Shared focus style (matches the Navbar). */
 export const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
