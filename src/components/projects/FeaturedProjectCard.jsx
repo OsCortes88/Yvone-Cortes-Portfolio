@@ -29,20 +29,17 @@ export default function FeaturedProjectCard({
         priority={isLead}
       />
 
+
       {
         genreLabel && (
           <span className="flex flex-row items-center gap-2">
             <p className="font-mono  text-[11px] md:text-xs uppercase text-brand">
-              {genreLabel} -
+              {genreLabel}
             </p>
             
-            <ul className="flex flex-wrap gap-2 text-xs text-ink-muted" aria-label="Project details">
-              {chips.map((chip) => (
-                <li key={chip} className="rounded-full border border-[#C9C6E2] px-2.5 py-1">
-                  {chip}
-                </li>
-              ))}
-            </ul>
+            <label className="rounded-full border border-[#C9C6E2] px-2.5 py-1 text-xs text-ink-muted" aria-label="Project year">
+              {project.year}
+            </label>
           </span>
         )
       }
