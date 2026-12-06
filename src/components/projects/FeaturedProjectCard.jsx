@@ -13,9 +13,6 @@ export default function FeaturedProjectCard({
   variant = "compact",
 }) {
   const isLead = variant === "lead";
-  const chips = [ project.role, ...(project.tags ?? [])].filter(
-    Boolean,
-  );
 
   return (
     <article
