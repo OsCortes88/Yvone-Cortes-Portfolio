@@ -40,7 +40,7 @@ export const genres = [
   { id: "event-recaps", label: "Event Recaps", icon: Ticket },
   { id: "music-videos", label: "Music Videos", icon: Music },
   { id: "non-narrative", label: "Non-Narrative", icon: Aperture },
-  { id: "graphics", label: "Motion Graphics", icon: Layers }
+  { id: "motion-graphics", label: "Motion Graphics", icon: Layers }
 ];
 
 /** @type {Project[]} */
@@ -77,8 +77,8 @@ export const projects = [
   {slug: "the-possibilities-radio-show", title: "The Possibilities Radio Show", genre: "non-narrative", role: "Editor", year: 2022, blurb: "​​​A radio show that was created for an Audio Production class. This is a fictional show with a show and an advertisement.", youtubeId: "E02GZcwC7UU"},
 
   // Graphics
-  {slug: "food-animation", title: "​Food Animation", genre: "graphics", role: "Editor", year: 2022, blurb: "A quick animation about food. The main focus of creating this video was to learn how to transition from one image to the next in a creative way.​​", youtubeId: "gYDbrRKWG4w"},
-  {slug: "word-animation", title: "​Word Animation", genre: "graphics", role: "Editor", year: 2022, blurb: "​A short animation of words.​​", youtubeId: "AbvnRyPzYfE"},
-  {slug: "sweet-treats", title: "​Sweet Treats", genre: "graphics", role: "Editor", year: 2022, blurb: "​A motion graphics logo of a fictional company. All the images where animated with Microsoft Surface Paint 3D and edited in Adobe After Effects.​​", youtubeId: "101ct0paqlw"},
-  {slug: "happiness-through-a-door", title: "​Happiness Through a Door by ​John Barrymore", genre: "graphics", role: "Editor", year: 2022, blurb: "​This is an animation of a quote from John Barrymore. Used After Effects to create the animation.​", youtubeId: "9muTP_aFIYQ"},
+  {slug: "food-animation", title: "​Food Animation", genre: "motion-graphics", role: "Editor", year: 2022, blurb: "A quick animation about food. The main focus of creating this video was to learn how to transition from one image to the next in a creative way.​​", youtubeId: "gYDbrRKWG4w"},
+  {slug: "word-animation", title: "​Word Animation", genre: "motion-graphics", role: "Editor", year: 2022, blurb: "​A short animation of words.​​", youtubeId: "AbvnRyPzYfE"},
+  {slug: "sweet-treats", title: "​Sweet Treats", genre: "motion-graphics", role: "Editor", year: 2022, blurb: "​A motion graphics logo of a fictional company. All the images where animated with Microsoft Surface Paint 3D and edited in Adobe After Effects.​​", youtubeId: "101ct0paqlw"},
+  {slug: "happiness-through-a-door", title: "​Happiness Through a Door by ​John Barrymore", genre: "motion-graphics", role: "Editor", year: 2022, blurb: "​This is an animation of a quote from John Barrymore. Used After Effects to create the animation.​", youtubeId: "9muTP_aFIYQ"},
 ];
