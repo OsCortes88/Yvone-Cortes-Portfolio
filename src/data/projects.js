@@ -12,7 +12,8 @@ import {
  * @typedef {Object} Genre
  * @property {string} id     URL-safe id, e.g. "music-videos". Used as `Project.genre`.
  * @property {string} label  Display name, e.g. "Music Videos".
- * @property {import("lucide-react").LucideIcon} [icon]  Any lucide-react icon (lucide.dev/icons). Falls back to a film icon.
+ * @property {import("lucide-react").LucideIcon} [icon]
+ *           Any lucide-react icon (lucide.dev/icons). Falls back to a film icon.
  */
 
 /**
@@ -20,16 +21,50 @@ import {
  * @property {string}   slug        URL-safe id, used for /projects/:slug (detail page).
  * @property {string}   title       e.g. "Senior Capstone Short Film"
  * @property {string}   genre       Must match a `Genre.id` above.
- * @property {string}   role        e.g. "Editor"
+ * @property {string[]} role        e.g. ["Lead Editor", "Colorist"]. First one shows on cards.
  * @property {number}   [year]      e.g. 2024. Leave out if unknown.
  * @property {string}   blurb       One-line hook shown on cards.
  * @property {string}   [youtubeId] e.g. "wTbm5oE6i_Y". Used for the thumbnail and the embed.
  * @property {string}   [thumbnail] Custom thumbnail URL. Overrides the YouTube thumbnail.
  * @property {string}   [badge]     Optional highlight, e.g. "Award winner".
  * @property {string[]} [tags]      Optional chips, e.g. ["CSUMB Capstone"].
- * @property {number|boolean}  [featured]  Rank in the Featured section:
+ * @property {number|boolean} [featured]  Rank in the Featured section:
  *                                  1 = main (large) spot, 2, 3… = side cards.
  *                                  `true` still works and goes after the ranked ones.
+ *
+ * Detail page (/projects/:slug). Everything below is optional: leave a field
+ * out and its part of the page doesn't render.
+ * @property {string}   [summary]     Text under the title. Falls back to `blurb`.
+ * @property {string}   [runtime]     e.g. "12:40"
+ * @property {string[]} [tools]       e.g. ["Premiere Pro", "DaVinci Resolve"]
+ * @property {string[]} [skills]      Chips in the sidebar.
+ * @property {CreditGroup[]} [credits] Leave out for solo projects (no Team column).
+ * @property {string}   [objective]   A blank line starts a new paragraph.
+ * @property {MarkSection[]} [myMark]
+ * @property {{ src: string, alt: string }[]} [markImages]
+ * @property {string}   [results]     A blank line starts a new paragraph.
+ * @property {Award[]}  [awards]
+ * @property {number}   [nominations] Total nominations, shown under the awards count.
+ */
+
+/**
+ * @typedef {Object} CreditGroup
+ * @property {string} role  e.g. "Director", "Cast"
+ * @property {{ colaborator: string, character?: string }[]} colaborators
+ *           `colaborator` = key in `colaborators` (src/data/colaborators.js). `character` is for cast.
+ */
+
+/**
+ * @typedef {Object} MarkSection
+ * @property {string} [heading]  Leave out for plain text.
+ * @property {string} body       A blank line starts a new paragraph.
+ */
+
+/**
+ * @typedef {Object} Award
+ * @property {string} name     e.g. "Best Editing"
+ * @property {string} [event]  e.g. "CSUMB Film Showcase"
+ * @property {number} [year]
  */
 
 /** @type {Genre[]} Order here = order of the dropdowns on the page. */
@@ -40,45 +75,280 @@ export const genres = [
   { id: "event-recaps", label: "Event Recaps", icon: Ticket },
   { id: "music-videos", label: "Music Videos", icon: Music },
   { id: "non-narrative", label: "Non-Narrative", icon: Aperture },
-  { id: "motion-graphics", label: "Motion Graphics", icon: Layers }
+  { id: "motion-Graphics", label: "Motion Graphics", icon: Layers },
 ];
 
 /** @type {Project[]} */
 export const projects = [
-  // Short Films
-  {slug: "when-you-hear-hoofbeats", title: "​When You Hear Hoofbeats", genre: "short-films", role: "Editor", year: 2024, blurb: "Logan, a 19-year-old college student, navigates unexpected news. As my college capstone project, it was an honor to work with Jasmyn Ramirez, the writer and director of this thoughtful short film. Alongside a wonderful and supportive team, we created a story that captures the impact a disease has on anyone, whether old or young.  Please check out Jasmyn's YouTube Channel for more great content!", youtubeId: "wTbm5oE6i_Y", featured: 1},
-  {slug: "self-talk-short-film", title: "Self Talk - (Short Film)", genre: "short-films", role: "Editor", year: 2021, blurb: "​Being stuck in her set routine, Amber loses her purpose and sense of self. Feeling lost, she ends up in a conversation with her more positive self. Both have a deep conversation that guides Amber into finding the way out of her melancholic feeling.​", youtubeId: "KDKss_XFwFg"},
-  {slug: "self-talk-trailer", title: "Self Talk - (Trailer)", genre: "short-films", role: "Editor", year: 2021, blurb: "​​This is a trailer for my short film, Self Talk", youtubeId: "arY3SOg9BfM"},
-  
+  {
+    slug: "when-you-hear-hoofbeats",
+    title: "​When You Hear Hoofbeats",
+    genre: "short-films",
+    role: ["Lead Editor"],
+    year: 2024,
+    blurb: "Logan, a 19-year-old college student, navigates unexpected news. As my college capstone project, it was an honor to work with Jasmyn Ramirez, the writer and director of this thoughtful short film. Alongside a wonderful and supportive team, we created a story that captures the impact a disease has on anyone, whether old or young.  Please check out Jasmyn's YouTube Channel for more great content!",
+    youtubeId: "wTbm5oE6i_Y",
+    featured: 1,
+    // --- detail page (example content, replace with Yvone's) ---
+    summary: "My senior capstone was not just a school project, but it serves as a spotlight. It brings awareness to the story of millions of people who are diagnosed with critical illnesses. This short film brings light to the personal journey that my collaborator, Jazmyn Ramirez, went through when she fought against retroperitoneal paraganglioma.",
+    runtime: "7:37",
+    tools: ["Adobe Premier Pro"],
+    skills: ["Narrative pacing", "Color grading", "Sound design", "Collaboration"],
+        credits: [
+      { role: "Writer / Director", colaborators: [{ colaborator: "jasmyn-ramirez" }] },
+      { role: "Assistant Director", colaborators: [{ colaborator: "kameron-woods" }] },
+      { role: "Associate Producer / PA", colaborators: [{ colaborator: "lianna-wainwright" }] },
+      { role: "Director of Photography", colaborators: [{ colaborator: "angel-g-manriquez" }] },
+      { role: "1st Assistant Camera", colaborators: [{ colaborator: "hunter-mccoy" }] },
+      { role: "2nd Assistant Camera", colaborators: [{ colaborator: "spencer-garcia" }] },
+      { role: "1st Unit Gaffer", colaborators: [{ colaborator: "micah-stamps" }] },
+      { role: "2nd Unit Gaffer", colaborators: [{ colaborator: "juan-dominguez" }] },
+      { role: "1st Unit Key Grip", colaborators: [{ colaborator: "victor-gonzalez" }] },
+      { role: "2nd Unit Key Grip", colaborators: [{ colaborator: "armando-ramirez" }] },
+      { role: "Grip", colaborators: [{ colaborator: "david-fernandes" }] },
+      { role: "Sound Recordist", colaborators: [{ colaborator: "nora-monsen-utsi" }] },
+      { role: "Boom Operator", colaborators: [{ colaborator: "judit-elena-ostern-lien" }] },
+      { role: "Set Designer", colaborators: [{ colaborator: "andrew-ylanan" }] },
+      { role: "Editor", colaborators: [{ colaborator: "yvone-cortes" }] },
+      { role: "Sound Design / Composer", colaborators: [{ colaborator: "henrik-remoy" }] },
+      { role: "Colorist", colaborators: [{ colaborator: "aidan-stanford" }] },
+      { role: "Credits Designer", colaborators: [{ colaborator: "maribel-romo" }] },
+      {
+        role: "Cast",
+        colaborators: [
+          { colaborator: "colin-munsell", character: "Logan" },
+          { colaborator: "austin-king", character: "Doctor" },
+        ],
+      },
+    ],
+    objective:
+    `Bring awareness to the story of millions of people who are diagnosed with critical illnesses, and remind them that not all diagnoses can end bad.`,
+    myMark: [
+      { body: `I served as the main video editor in post and on set. Worked along with the post-production team to make sure we were meeting deadlines. Kept clear communication with director, Jazmyn Ramirez, and made sure the team was capturing her vision.
+
+Outside of the video editor role, I supported throughout the pre-production phase. Reviewed the script, did some location scouting, searched for props, and assisted during the casting. I was also on set editor and Digital Imaging Technician (DIT). When needed, I stepped in as a 2nd AC. 
+` },
+    ],
+    results: `Created an 8 minute long film, with match cuts that seem seamless. How far has this film gone? 
+    
+    Has been an award winner for 5 festivals and a film festival selected 14 times!`,
+    awards: [
+      { name: "Best Editing", event: "Example Film Festival", year: 2024 },
+      { name: "Audience Choice", event: "Example Showcase", year: 2024 },
+      { name: "Best Short", event: "Example Fest", year: 2024 },
+      { name: "Official Selection", event: "Another Festival", year: 2025 },
+    ],
+    nominations: 3,
+  },
+  {
+    slug: "self-talk-short-film",
+    title: "Self Talk - (Short Film)",
+    genre: "short-films",
+    role: "Editor",
+    year: 2021,
+    blurb:
+      "​Being stuck in her set routine, Amber loses her purpose and sense of self. Feeling lost, she ends up in a conversation with her more positive self. Both have a deep conversation that guides Amber into finding the way out of her melancholic feeling.​",
+    youtubeId: "KDKss_XFwFg",
+  },
+  {
+    slug: "self-talk-trailer",
+    title: "Self Talk - (Trailer)",
+    genre: "short-films",
+    role: "Editor",
+    year: 2021,
+    blurb: "​​This is a trailer for my short film, Self Talk",
+    youtubeId: "arY3SOg9BfM",
+  },
+
   // Film Cuts
-  {slug: "bingo-night", title: "Bingo Night", genre: "film-cuts", role: "Editor", year: 2023, blurb: "Student cut of the short film Bingo Night (2014) by Jordan Liebowitz. This is not the full short film.​​", youtubeId: "7gTRXciq-Z4"},
-  {slug: "vincent", title: "Vincent", genre: "film-cuts", role: "Editor", year: 2023, blurb: "​Student edit for some scenes from a film called Vincent. ​", youtubeId: "7O3qBOwVT7k"},
-  {slug: "the-hold-up", title: "The Hold Up", genre: "film-cuts", role: "Editor", year: 2023, blurb: "​​​A short action film using footage from The Hold Up (1979). Student-made.", youtubeId: "PXKSoMCNXW4"},
-  
+  {
+    slug: "bingo-night",
+    title: "Bingo Night",
+    genre: "film-cuts",
+    role: "Editor",
+    year: 2023,
+    blurb:
+      "Student cut of the short film Bingo Night (2014) by Jordan Liebowitz. This is not the full short film.​​",
+    youtubeId: "7gTRXciq-Z4",
+  },
+  {
+    slug: "vincent",
+    title: "Vincent",
+    genre: "film-cuts",
+    role: "Editor",
+    year: 2023,
+    blurb: "​Student edit for some scenes from a film called Vincent. ​",
+    youtubeId: "7O3qBOwVT7k",
+  },
+  {
+    slug: "the-hold-up",
+    title: "The Hold Up",
+    genre: "film-cuts",
+    role: "Editor",
+    year: 2023,
+    blurb:
+      "​​​A short action film using footage from The Hold Up (1979). Student-made.",
+    youtubeId: "PXKSoMCNXW4",
+  },
+
   // Interviews
-  {slug: "high-school-football-player-interview-tyler", title: "​High School Football Player Interview - Tyler", genre: "interviews", role: "Editor", year: 2023, blurb: "​Student edit of an interview. The interviewee, Tyler, is a high school football player diving into his experience on his school team.​​", youtubeId: "_Zq7q0y7CkY"},
-  {slug: "a-beautiful-day-in-the-neighborhood-with-noah-harpster", title: "A Beautiful Day in the Neighborhood with Noah Harpster", genre: "interviews", role: "Editor", year: 2023, blurb: "​​An interview with Noah Harpster, an actor, writer, producer, and director. We talk about the film of A Beautiful Day in the Neighborhood (2019), where he was one of the writers.", youtubeId: "fDdrOMPeMlQ"},
+  {
+    slug: "high-school-football-player-interview-tyler",
+    title: "​High School Football Player Interview - Tyler",
+    genre: "interviews",
+    role: "Editor",
+    year: 2023,
+    blurb:
+      "​Student edit of an interview. The interviewee, Tyler, is a high school football player diving into his experience on his school team.​​",
+    youtubeId: "_Zq7q0y7CkY",
+  },
+  {
+    slug: "a-beautiful-day-in-the-neighborhood-with-noah-harpster",
+    title: "A Beautiful Day in the Neighborhood with Noah Harpster",
+    genre: "interviews",
+    role: "Editor",
+    year: 2023,
+    blurb:
+      "​​An interview with Noah Harpster, an actor, writer, producer, and director. We talk about the film of A Beautiful Day in the Neighborhood (2019), where he was one of the writers.",
+    youtubeId: "fDdrOMPeMlQ",
+  },
 
-  
   // Event Recaps
-  {slug: "pacific-valley-bank", title: "Pacific Valley Bank", genre: "event-recaps", role: "Editor", year: 2026, blurb: "​Captured and edited the ribbon cutting for the Pacific Valley Bank.​", youtubeId: "SrFN8F38oaw"},
-  {slug: "diamond-financial-group", title: "Diamond Financial Group", genre: "event-recaps", role: "Editor", year: 2026, blurb: "​I filmed and edited a quick recap of the highlights for the Salinas Diamond Financial Group ribbon-cutting.​", youtubeId: "kNH_M_xFzII"},
-  {slug: "hampton-inn-&-suites", title: "Hampton Inn & Suites", genre: "event-recaps", role: "Editor", year: 2026, blurb: "​A recap event for the ribbon-cutting of the Hampton Inn & Suites by Hilton Salinas. I captured and edited highlights of the events, including the food and speakers. Congratulations Hampton!​", youtubeId: "vLId1cBaRxg"},
+  {
+    slug: "pacific-valley-bank",
+    title: "Pacific Valley Bank",
+    genre: "event-recaps",
+    role: "Editor",
+    year: 2026,
+    blurb:
+      "​Captured and edited the ribbon cutting for the Pacific Valley Bank.​",
+    youtubeId: "SrFN8F38oaw",
+  },
+  {
+    slug: "diamond-financial-group",
+    title: "Diamond Financial Group",
+    genre: "event-recaps",
+    role: "Editor",
+    year: 2026,
+    blurb:
+      "​I filmed and edited a quick recap of the highlights for the Salinas Diamond Financial Group ribbon-cutting.​",
+    youtubeId: "kNH_M_xFzII",
+  },
+  {
+    slug: "hampton-inn-&-suites",
+    title: "Hampton Inn & Suites",
+    genre: "event-recaps",
+    role: "Editor",
+    year: 2026,
+    blurb:
+      "​A recap event for the ribbon-cutting of the Hampton Inn & Suites by Hilton Salinas. I captured and edited highlights of the events, including the food and speakers. Congratulations Hampton!​",
+    youtubeId: "vLId1cBaRxg",
+  },
 
-  
   // Music Videos
-  {slug: "bo-burnham-goodbye", title: "Bo Burnham - Goodbye", genre: "music-videos", role: "Editor", year: 2023, blurb: "​Music video of Bo Burnham's song Goodbye. Clips used from the documentary Koyaanisqatsi (1982). ", youtubeId: "bWYpOacWDCk", featured: 3},
-  {slug: "october-alessia-cara", title: "October - Alessia Cara", genre: "music-videos", role: "Editor", year: 2023, blurb: "​A music video for Alessia Cara song, October. All the footage was captured and edited by Yvone.​", youtubeId: "pPa_CF7Q6_w"},
-  
+  {
+    slug: "bo-burnham-goodbye",
+    title: "Bo Burnham - Goodbye",
+    genre: "music-videos",
+    role: "Editor",
+    year: 2023,
+    blurb:
+      "​Music video of Bo Burnham's song Goodbye. Clips used from the documentary Koyaanisqatsi (1982). ",
+    youtubeId: "bWYpOacWDCk",
+    featured: 3,
+  },
+  {
+    slug: "october-alessia-cara",
+    title: "October - Alessia Cara",
+    genre: "music-videos",
+    role: "Editor",
+    year: 2023,
+    blurb:
+      "​A music video for Alessia Cara song, October. All the footage was captured and edited by Yvone.​",
+    youtubeId: "pPa_CF7Q6_w",
+  },
+
   // Non-Narrative
-  {slug: "nest-mug", title: "Nest Mug", genre: "non-narrative", role: "Editor", year: 2026, blurb: "We present to you, the NEST Mug! This is a fictional ad for the DigitalNEST mug.", youtubeId: "PNnwrXcaEE8", featured: 2, tags: ["Cinematographer", "Actress"]},
-  {slug: "while-standing", title: "​While Standing", genre: "non-narrative", role: "Editor", year: 2022, blurb: "​A non-narrative film made with stock footage found on Pexels. ​​", youtubeId: "vpZ_pw4yFXI"},
-  {slug: "warrior-on-the-run", title: "​Warrior on the Run", genre: "non-narrative", role: "Editor", year: 2022, blurb: '​n inspiration book: a possible film/ TV show with a collection of images. ​Logline: "When an apocalyptic warrior girl snaps to our reality, it is up to a middle-aged lonely lumberjack to confront the authorities from the present and future that are hunting her.”​', youtubeId: "f98G8l779Y0"},
-  {slug: "the-possibilities-radio-show", title: "The Possibilities Radio Show", genre: "non-narrative", role: "Editor", year: 2022, blurb: "​​​A radio show that was created for an Audio Production class. This is a fictional show with a show and an advertisement.", youtubeId: "E02GZcwC7UU"},
+  {
+    slug: "nest-mug",
+    title: "Nest Mug",
+    genre: "non-narrative",
+    role: "Editor",
+    year: 2026,
+    blurb:
+      "We present to you, the NEST Mug! This is a fictional ad for the DigitalNEST mug.",
+    youtubeId: "PNnwrXcaEE8",
+    featured: 2,
+    tags: ["Cinematographer", "Actress"],
+  },
+  {
+    slug: "while-standing",
+    title: "​While Standing",
+    genre: "non-narrative",
+    role: "Editor",
+    year: 2022,
+    blurb: "​A non-narrative film made with stock footage found on Pexels. ​​",
+    youtubeId: "vpZ_pw4yFXI",
+  },
+  {
+    slug: "warrior-on-the-run",
+    title: "​Warrior on the Run",
+    genre: "non-narrative",
+    role: "Editor",
+    year: 2022,
+    blurb:
+      '​n inspiration book: a possible film/ TV show with a collection of images. ​Logline: "When an apocalyptic warrior girl snaps to our reality, it is up to a middle-aged lonely lumberjack to confront the authorities from the present and future that are hunting her.”​',
+    youtubeId: "f98G8l779Y0",
+  },
+  {
+    slug: "the-possibilities-radio-show",
+    title: "The Possibilities Radio Show",
+    genre: "non-narrative",
+    role: "Editor",
+    year: 2022,
+    blurb:
+      "​​​A radio show that was created for an Audio Production class. This is a fictional show with a show and an advertisement.",
+    youtubeId: "E02GZcwC7UU",
+  },
 
   // Graphics
-  {slug: "food-animation", title: "​Food Animation", genre: "motion-graphics", role: "Editor", year: 2022, blurb: "A quick animation about food. The main focus of creating this video was to learn how to transition from one image to the next in a creative way.​​", youtubeId: "gYDbrRKWG4w"},
-  {slug: "word-animation", title: "​Word Animation", genre: "motion-graphics", role: "Editor", year: 2022, blurb: "​A short animation of words.​​", youtubeId: "AbvnRyPzYfE"},
-  {slug: "sweet-treats", title: "​Sweet Treats", genre: "motion-graphics", role: "Editor", year: 2022, blurb: "​A motion graphics logo of a fictional company. All the images where animated with Microsoft Surface Paint 3D and edited in Adobe After Effects.​​", youtubeId: "101ct0paqlw"},
-  {slug: "happiness-through-a-door", title: "​Happiness Through a Door by ​John Barrymore", genre: "motion-graphics", role: "Editor", year: 2022, blurb: "​This is an animation of a quote from John Barrymore. Used After Effects to create the animation.​", youtubeId: "9muTP_aFIYQ"},
+  {
+    slug: "food-animation",
+    title: "​Food Animation",
+    genre: "motion-graphics",
+    role: "Editor",
+    year: 2022,
+    blurb:
+      "A quick animation about food. The main focus of creating this video was to learn how to transition from one image to the next in a creative way.​​",
+    youtubeId: "gYDbrRKWG4w",
+  },
+  {
+    slug: "word-animation",
+    title: "​Word Animation",
+    genre: "motion-graphics",
+    role: "Editor",
+    year: 2022,
+    blurb: "​A short animation of words.​​",
+    youtubeId: "AbvnRyPzYfE",
+  },
+  {
+    slug: "sweet-treats",
+    title: "​Sweet Treats",
+    genre: "motion-graphics",
+    role: "Editor",
+    year: 2022,
+    blurb:
+      "​A motion graphics logo of a fictional company. All the images where animated with Microsoft Surface Paint 3D and edited in Adobe After Effects.​​",
+    youtubeId: "101ct0paqlw",
+  },
+  {
+    slug: "happiness-through-a-door",
+    title: "​Happiness Through a Door by ​John Barrymore",
+    genre: "motion-graphics",
+    role: "Editor",
+    year: 2022,
+    blurb:
+      "​This is an animation of a quote from John Barrymore. Used After Effects to create the animation.​",
+    youtubeId: "9muTP_aFIYQ",
+  },
 ];
