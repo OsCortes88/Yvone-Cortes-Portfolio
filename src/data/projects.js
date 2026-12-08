@@ -250,12 +250,21 @@ Outside of the video editor role, I supported throughout the pre-production phas
     slug: "bo-burnham-goodbye",
     title: "Bo Burnham - Goodbye",
     genre: "music-videos",
-    role: "Editor",
+    role: ["Lead Video Editor"],
     year: 2023,
-    blurb:
-      "​Music video of Bo Burnham's song Goodbye. Clips used from the documentary Koyaanisqatsi (1982). ",
+    blurb: "​Music video of Bo Burnham's song Goodbye. Clips used from the documentary Koyaanisqatsi (1982). ",
     youtubeId: "bWYpOacWDCk",
     featured: 3,
+    summary: "After watching the documentary Koyaanisqatsi (1982), I envisioned the clips working with the Bo Burnham song, Goodbye.",
+    runtime: "4:21",
+    tools: ["Adobe Premier Pro"],
+    skills: ["TODO", "TODO", "TODO", "TODO"],
+    objective:
+      `Make a music video that showcases how the world is slowly spiraling due to lack of attention to mother nature. `,
+    myMark: [
+      { body: `I spent a week taking notes of each scene and picking the ones that best fit the song. I matched the scenes with the lyrics and created a rhythm that not only went along with the song, but also picked up the momentum when the audience would realize what this video is about. ` },
+    ],
+    results: `A music video that not only highlights the work of Bo Burnham and the documentary Koyaanisqatsi, but brings awareness to the state of the world, specifically how we are taking care of our world.`,
   },
   {
     slug: "october-alessia-cara",
