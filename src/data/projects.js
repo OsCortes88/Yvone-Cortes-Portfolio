@@ -228,12 +228,21 @@ Outside of the video editor role, I supported throughout the pre-production phas
   {
     slug: "high-school-football-player-interview-tyler",
     title: "​High School Football Player Interview - Tyler",
+    youtubeId: "_Zq7q0y7CkY",
+    role: ["Lead Video Editor"],
     genre: "interviews",
-    role: "Editor",
     year: 2023,
+    runtime: "4:17",
+    tools: ["Adobe Premier Pro", "Davinci Resolve"],
+    skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "​Student edit of an interview. The interviewee, Tyler, is a high school football player diving into his experience on his school team.​​",
-    youtubeId: "_Zq7q0y7CkY",
+    summary: "What are the traditions of high school football teams at other schools?​​",
+    objective: "Capture the story of an interview, using only B-roll. ",
+    myMark: [
+      { body: `Gathered together all B-roll clips and organized them in a way that went with the flow of the interview with Tyler. I wanted to highlight who Tyler is and the traditions related to his school’s football team. For color, I wanted to make it as close to the look as it is in real life.` },
+    ],
+    results: `A professional looking interview with B-roll.`,
   },
   {
     slug: "a-beautiful-day-in-the-neighborhood-with-noah-harpster",
