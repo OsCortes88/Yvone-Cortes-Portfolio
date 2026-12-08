@@ -141,25 +141,25 @@ Outside of the video editor role, I supported throughout the pre-production phas
     nominations: 3,
   },
   {
-    slug: "self-talk-short-film",
+    slug: "self-talk",
     title: "Self Talk - (Short Film)",
+    youtubeId: "KDKss_XFwFg",
+    role: ["Writer", "Director", "Lead Video Editor"],
     genre: "short-films",
-    role: "Editor",
     year: 2021,
+    runtime: "TODO",
+    tools: ["Adobe Premier Pro"],
+    skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "​Being stuck in her set routine, Amber loses her purpose and sense of self. Feeling lost, she ends up in a conversation with her more positive self. Both have a deep conversation that guides Amber into finding the way out of her melancholic feeling.​",
-    youtubeId: "KDKss_XFwFg",
+    summary: "Being stuck in her set routine, Amber loses her purpose and sense of self. Feeling lost, she ends up in a conversation with her more positive self. Both have a deep conversation that guides Amber into finding the way out of her melancholic feeling.​",
+    objective: "A reminder that even when it feels like we haven’t been successful, we have still accomplished things.",
+    myMark: [
+      { body: `Starred in this narrative film that time and time again, I find myself in a situation where I feel like I haven’t accomplished anything. This film was inspired by that feeling but overcoming it by seeing my life in a different perspective, a more optimistic perspective. I edited in Premier and learned how to edit two versions of myself in one frame. I also created a trailer for this film.` },
+    ],
+    results: `A 15 minute long film where it was showcased for a film making class.`,
   },
-  {
-    slug: "self-talk-trailer",
-    title: "Self Talk - (Trailer)",
-    genre: "short-films",
-    role: "Editor",
-    year: 2021,
-    blurb: "​​This is a trailer for my short film, Self Talk",
-    youtubeId: "arY3SOg9BfM",
-  },
-
+  
   // Film Cuts
   {
     slug: "bingo-night",
