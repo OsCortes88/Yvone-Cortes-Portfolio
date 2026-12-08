@@ -266,34 +266,65 @@ Outside of the video editor role, I supported throughout the pre-production phas
 
   // Event Recaps
   {
-    slug: "pacific-valley-bank",
-    title: "Pacific Valley Bank",
+    slug: "hampton-inn-&-suites",
+    title: "Hampton Inn & Suites",
+    youtubeId: "vLId1cBaRxg",
+    role: ["Cinematographer", "Lead Video Editor"],
     genre: "event-recaps",
-    role: "Editor",
     year: 2026,
+    runtime: "1:00",
+    tools: ["Davinci Resolve" , "Canva"],
+    skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
-      "​Captured and edited the ribbon cutting for the Pacific Valley Bank.​",
-    youtubeId: "SrFN8F38oaw",
+      "​A recap event for the ribbon-cutting of the Hampton Inn & Suites by Hilton Salinas. I captured and edited highlights of the events, including the food and speakers. Congratulations Hampton!​",
+    summary: "With the new look of the hotel, the Salinas Valley Chamber of Commerce celebrated this accomplishment with a ribbon cutting.",
+    objective: "Showcase the remodel of the Salinas Hampton Inn & Suites under new leadership.",
+    myMark: [
+      { body: `I filmed using my Canon M50 Mark II and edited on Davinci Resolve. I also used Canva to create the graphics and aligned the overall video look to match the branding of the Salinas Valley Chamber of Commerce.` },
+    ],
+    results: `A short video not only recapping the event and ribbon cutting, but also a quick tour around the renovated hotel. We had Michal Graves, Colleen Bailey, and the Salinas Mayor Dennis Donohue as speakers.`,
   },
   {
     slug: "diamond-financial-group",
     title: "Diamond Financial Group",
+    youtubeId: "kNH_M_xFzII",
+    role: ["Cinematographer", "Lead Video Editor"],
     genre: "event-recaps",
-    role: "Editor",
     year: 2026,
+    runtime: "0:45",
+    tools: ["Davinci Resolve", "Canva"],
+    skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "​I filmed and edited a quick recap of the highlights for the Salinas Diamond Financial Group ribbon-cutting.​",
-    youtubeId: "kNH_M_xFzII",
+    summary: "The grand open of Diamond Financial Group was celebrated with a ribbon cutting.",
+    objective: "Highlight the grand opening of the Diamond Financial Group in Salinas.",
+    myMark: [
+      {
+        body: `Filmed and edited, incorporating feedback from supervisors. I also had the overall look of the video match the Salinas Valley Chamber of Commerce branding.`
+      }
+    ],
+    results: `A short video recapping the event and a stroll around the new place. We had speakers such as Francisco Gonzalez, Yuri Anderson, and the Salinas Mayor Dennis Donohue.`,
   },
   {
-    slug: "hampton-inn-&-suites",
-    title: "Hampton Inn & Suites",
+    slug: "pacific-valley-bank",
+    title: "Pacific Valley Bank",
+    youtubeId: "SrFN8F38oaw",
+    role: ["Cinematographer", "Lead Video Editor"],
     genre: "event-recaps",
-    role: "Editor",
     year: 2026,
+    runtime: "0:53",
+    tools: ["Davinci Resolve", "Canva"],
+    skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
-      "​A recap event for the ribbon-cutting of the Hampton Inn & Suites by Hilton Salinas. I captured and edited highlights of the events, including the food and speakers. Congratulations Hampton!​",
-    youtubeId: "vLId1cBaRxg",
+      "​Captured and edited the ribbon cutting for the Pacific Valley Bank.​",
+    summary: "With the new relocation of the bank, the Salinas Pacific Valley Bank celebrated the Salinas Chamber of Commerce with a ribbon cutting.",
+    objective: "Give the proper spotlight to the new location of the bank on Main Street.",
+    myMark: [
+      {
+        body: `Captured and edited my own footage of the event. I aligned the video look to match the branding of the Salinas Valley Chamber of Commerce. `
+      }
+    ],
+    results: `A short video that recaps what the event had, with speakers such as Rowena Killens, Ralph Porras, and the Salinas Mayor Dennis Donohue.`,
   },
 
   // Music Videos
