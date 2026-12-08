@@ -164,12 +164,24 @@ Outside of the video editor role, I supported throughout the pre-production phas
   {
     slug: "bingo-night",
     title: "Bingo Night",
+    youtubeId: "7gTRXciq-Z4",
+    role: ["Lead Video Editor"],
     genre: "film-cuts",
-    role: "Editor",
     year: 2023,
+    runtime: "6:37",
+    tools: ["Adobe Premier Pro", "Davinci Resolve"],
+    skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "Student cut of the short film Bingo Night (2014) by Jordan Liebowitz. This is not the full short film.​​",
-    youtubeId: "7gTRXciq-Z4",
+    summary: "Using the original footage of the short film Bingo Night (2014) by Jordan Liebowitz, I created my own version of this short. ​​",
+    objective: "Capture the first half of the story in a different way than the original by Jordan Liebowitz.",
+    myMark: [
+      { body: `I used this to practice my editing skills, specifically my rything/ pace. Using Premier, I put together a cut that felt right to me. I added a personality to the film through an emotional driven cut that was layered with music. 
+        
+      Once the final cut was created, I passed the timeline over to Davinci Resolve to color grade it to my vision. I saw this film as a warm yet vibrant feel. In certain scenes, you can see more of the warm tones, while in others you see the more vibrant side, especially comedy driven scenes.` },
+    ],
+    results: `A 7 minute cut with humorous moments, still capturing what the story is despite only capturing half the film.`,
+    
   },
   {
     slug: "vincent",
