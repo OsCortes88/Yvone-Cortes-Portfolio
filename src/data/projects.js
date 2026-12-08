@@ -186,11 +186,23 @@ Outside of the video editor role, I supported throughout the pre-production phas
   {
     slug: "vincent",
     title: "Vincent",
-    genre: "film-cuts",
-    role: "Editor",
-    year: 2023,
-    blurb: "​Student edit for some scenes from a film called Vincent. ​",
     youtubeId: "7O3qBOwVT7k",
+    role: ["Lead Video Editor"],
+    genre: "film-cuts",
+    year: 2023,
+    runtime: "7:03",
+    tools: ["Adobe Premier Pro", "Davinci Resolve"],
+    skills: ["TODO", "TODO", "TODO", "TODO"],
+    blurb: "​Student edit for some scenes from a film called Vincent. ​",
+    summary: "Using the raw footage of the short film, Vincent (2016), I created my own slowed down version.",
+    objective: "Make my own, emotional motion cut of the first half of the short film, Vincent (2016)",
+    myMark: [
+      { body: `Using the raw footage given in a video editing class, I crafted my own version of some of the scenes for the short film, Vincent (2016). This is my first slow cut, where I really let the emotional side of the film take over instead of rushing the story. 
+        
+      I edited the scenes in Premier Pro and later color graded in Davinci Resolve. I took color grading and was leaning more to the serious tone, so I went with a dark look.
+` },
+    ],
+    results: `An 8 minute long clip with minimal music, letting the silence lead the scenes. This allowed the emotional aspect of the clip to truly settle in. Just as when a loved one passes away, there is only silence.`,
   },
   {
     slug: "the-hold-up",
