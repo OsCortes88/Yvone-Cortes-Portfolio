@@ -273,13 +273,43 @@ Outside of the video editor role, I supported throughout the pre-production phas
     slug: "nest-mug",
     title: "Nest Mug",
     genre: "non-narrative",
-    role: "Editor",
+    role: ["Video Editor", "Actress", "Cinematographer"],
     year: 2026,
-    blurb:
-      "We present to you, the NEST Mug! This is a fictional ad for the DigitalNEST mug.",
+    blurb: "We present to you, the NEST Mug! This is a fictional ad for the DigitalNEST mug.",
     youtubeId: "PNnwrXcaEE8",
     featured: 2,
-    tags: ["Cinematographer", "Actress"],
+    summary: "Created this fictional ad for the Digital NEST Mug. After taking a long break from creating video, this served as a project to get back into what I love doing. ",
+    runtime: "1:01",
+    tools: ["Adobe Premier Pro", "Canva"],
+    skills: ["TODO", "TODO", "TODO", "TODO"],
+    credits: [
+      { role: "Directors", colaborators: [
+        { colaborator: "viviana-fausto" },
+        { colaborator: "noemi-becerra" },
+      ] },
+      { role: "Cinematography", colaborators: [
+        { colaborator: "viviana-fausto" },
+        { colaborator: "noemi-becerra" },
+        { colaborator: "jack-mcdonough" },
+      ] },
+      { role: "Voice Actor", colaborators: [
+        { colaborator: "jack-mcdonough" }
+      ] },
+      { role: "Actors", colaborators: [
+        { colaborator: "viviana-fausto" },
+        { colaborator: "noemi-becerra" },
+      ] },
+    ],
+    objective:
+      `Create an ad for the Digital NEST Mug to sell (fictional).`,
+    myMark: [
+      { body: `While serving as the main character, I also taught my teammates how to set up a shot and take into consideration natural lighting and camera composition. In post, I served as the main video editor and incorporated the team’s feedback. I used Premier Pro as my editing software and color grading, Canva to design my graphics, and Pixabay to source my music and sounds.` },
+    ],
+    results: `Crafted 2 versions of this ad: 
+
+    1 ) A 1 minute long ad showcasing what the mug is and how it can help you.
+
+    2 ) An additional 15 seconds, bringing in the halloween spirit (this was around the time I recorded this video).`,
   },
   {
     slug: "while-standing",
