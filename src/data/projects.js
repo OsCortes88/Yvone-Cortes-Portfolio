@@ -247,12 +247,21 @@ Outside of the video editor role, I supported throughout the pre-production phas
   {
     slug: "a-beautiful-day-in-the-neighborhood-with-noah-harpster",
     title: "A Beautiful Day in the Neighborhood with Noah Harpster",
+    youtubeId: "fDdrOMPeMlQ",
+    role: ["Lead Video Editor"],
     genre: "interviews",
-    role: "Editor",
-    year: 2023,
+    year: 2020,
+    runtime: "5:00",
+    tools: ["WeVideo"],
+    skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "​​An interview with Noah Harpster, an actor, writer, producer, and director. We talk about the film of A Beautiful Day in the Neighborhood (2019), where he was one of the writers.",
-    youtubeId: "fDdrOMPeMlQ",
+    summary: "I had the honor to chat with Noah Harpster, one of the screenplay writers for the film A Beautiful Day in the Neighborhood. ",
+    objective: "Gain more insight on what it takes to make a big film.",
+    myMark: [ 
+      { body: `Through a connection, I was able to interview Noah Harpster and get insight on how movies get made. I asked about the process of taking a story and crafting it in a way that makes a strong message to the viewers` },
+    ],
+    results: `A 5 minute video that won 2nd place in a local film festival under the Documentary category.`,
   },
 
   // Event Recaps
