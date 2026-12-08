@@ -207,12 +207,21 @@ Outside of the video editor role, I supported throughout the pre-production phas
   {
     slug: "the-hold-up",
     title: "The Hold Up",
+    youtubeId: "PXKSoMCNXW4",
+    role: ["Lead Video Editor"],
     genre: "film-cuts",
-    role: "Editor",
     year: 2023,
+    runtime: "3:44",
+    tools: ["Adobe Premier Pro", "Davinci Resolve"],
+    skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "​​​A short action film using footage from The Hold Up (1979). Student-made.",
-    youtubeId: "PXKSoMCNXW4",
+    summary: "Created my own version of the short film The Hold Up (1979)​​",
+    objective: "Edit a high tense, action driven film.",
+    myMark: [
+      { body: `Since this short film is about a bank heist, I wanted to keep the film fast paced, highlighting the suspense of whether or not the group would be successful. This was a challenge I faced as the raw footage was really slow paced. ` },
+    ],
+    results: `After going back and forth with different drafts, I created a 4 minute cut that is suspenseful with a plot twist.`,
   },
 
   // Interviews
