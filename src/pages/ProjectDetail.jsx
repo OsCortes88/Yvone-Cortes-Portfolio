@@ -159,6 +159,8 @@ export default function ProjectDetail() {
               </aside>
             )}
           </div>
+
+          <ProjectPager prev={prev} next={next} />
         </div>
       </main>
 
