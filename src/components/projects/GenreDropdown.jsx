@@ -23,7 +23,7 @@ export default function GenreDropdown({ genre, projects, isOpen, onToggle }) {
           aria-expanded={isOpen}
           aria-controls={panelId}
           onClick={onToggle}
-          className={`flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-md py-4 text-left text-ink md:gap-5 md:py-5 ${focusRing}`}
+          className={`flex min-h-14 w-full scroll-mt-24 cursor-pointer items-center gap-3 rounded-md py-4 text-left text-ink md:gap-5 md:py-5 ${focusRing}`}
         >
           <span
             aria-hidden="true"

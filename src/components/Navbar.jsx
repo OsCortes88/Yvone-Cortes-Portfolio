@@ -44,6 +44,12 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, [isOpen]);
 
+  // NavLink marks a link active for its own page AND everything under it
+  // (/projects stays highlighted on /projects/some-slug). aria-current="page"
+  // should mean "this exact page", so section matches get "true" instead.
+  // NavLink only applies the attribute while the link is active.
+  const currentFor = (to) => (pathname === to ? "page" : "true");
+
   const linkStyles = ({ isActive }) =>
     [
       "block md:inline-block py-2 transition-colors border-b-3",
@@ -78,7 +84,7 @@ export default function Navbar() {
         {/* Desktop links */}
         <div className="hidden md:flex items-center gap-7 text-[15px]">
           {links.map(({ to, label }) => (
-            <NavLink key={to} to={to} className={linkStyles}>
+            <NavLink key={to} to={to} className={linkStyles} aria-current={currentFor(to)}>
               {label}
             </NavLink>
           ))}
@@ -125,7 +131,7 @@ export default function Navbar() {
         <div className="overflow-hidden">
           <div className="flex flex-col text-center gap-1 border-t border-line bg-paper px-5 pt-2 pb-5">
             {links.map(({ to, label }) => (
-              <NavLink key={to} to={to} className={linkStyles}>
+              <NavLink key={to} to={to} className={linkStyles} aria-current={currentFor(to)}>
                 {label}
               </NavLink>
             ))}

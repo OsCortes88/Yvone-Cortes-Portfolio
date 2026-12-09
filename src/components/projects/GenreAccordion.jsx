@@ -1,11 +1,31 @@
-import { useState } from "react";
+import { useEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import GenreDropdown from "./GenreDropdown";
 
-/** Owns which genre is open. Only one at a time (Yvone's call). */
+/**
+ * Owns which genre is open. Only one at a time (Yvone's call).
+ * The open genre lives in the URL (/projects?genre=short-films), so the
+ * detail page breadcrumb can link straight to it, genre links can be shared,
+ * and Back from a project returns with the same genre open.
+ */
 export default function GenreAccordion({ genres, projectsByGenre }) {
-  const [openId, setOpenId] = useState(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const openId = searchParams.get("genre");
 
-  const toggle = (id) => setOpenId((current) => (current === id ? null : id));
+  // replace: toggling shouldn't add history entries, or Back would replay
+  // every open/close one by one.
+  const toggle = (id) =>
+    setSearchParams(openId === id ? {} : { genre: id }, { replace: true });
+
+  // Arriving with ?genre=…: scroll that dropdown into view, once. A ref keeps
+  // the first value, so later clicks don't make the page jump.
+  const initialGenre = useRef(openId);
+  useEffect(() => {
+    if (!initialGenre.current) return;
+    document
+      .getElementById(`genre-${initialGenre.current}-button`)
+      ?.scrollIntoView({ block: "start" });
+  }, []);
 
   return (
     <div>

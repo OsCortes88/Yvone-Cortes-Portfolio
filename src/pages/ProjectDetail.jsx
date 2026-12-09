@@ -1,6 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Scissors, Target, TrendingUp } from "lucide-react";
+import { ChevronRight, Scissors, Target, TrendingUp } from "lucide-react";
 import Footer from "../components/Footer";
 import MetaStrip from "../components/project-detail/MetaStrip";
 import Section from "../components/project-detail/Section";
@@ -8,26 +8,37 @@ import Paragraphs from "../components/project-detail/Paragraphs";
 import SkillsCard from "../components/project-detail/SkillsCard";
 import AwardsCard from "../components/project-detail/AwardsCard";
 import ProjectPager from "../components/project-detail/ProjectPager";
+import VideoPlayer from "../components/VideoPlayer";
 import { genres, projects } from "../data/projects";
 import {
   focusRing,
-  pillFillFromRight,
   getAdjacentProjects,
   getProjectBySlug,
 } from "../utils/projectHelpers";
-import VideoPlayer from "../components/VideoPlayer";
 
 // Static data, so build the lookup once at module level.
 const genreLabels = Object.fromEntries(genres.map((g) => [g.id, g.label]));
 
+const crumbClass =
+  "font-mono text-xs font-semibold uppercase tracking-wider md:text-[13px]";
+// Links are tags styled like the genre dropdown icons: lavender with indigo
+// text (4.83:1), filling indigo on hover (5.95:1). Peach-ink text would only
+// be 4.19:1 on lavender, so it's kept for the current page, which sits on the
+// page background and has no tag shape (= not clickable).
+const crumbLinkClass = `${crumbClass} inline-flex min-h-9 items-center rounded-lg bg-line px-2.5 text-brand transition-colors hover:bg-brand hover:text-paper motion-reduce:transition-none md:px-3 ${focusRing}`;
+
 export default function ProjectDetail() {
   const { slug } = useParams();
   const project = getProjectBySlug(projects, slug);
+  const headingRef = useRef(null);
 
-  // Previous/Next keeps this same component mounted, so the browser would stay
-  // scrolled at the bottom. Jump to the top whenever the slug changes.
+  // On every project change (including Previous/Next, which keeps this
+  // component mounted): jump to the top, and move focus to the new <h1>.
+  // The link that was clicked is gone after the remount, so without this,
+  // focus falls back to <body> and screen readers announce nothing.
   useEffect(() => {
     window.scrollTo(0, 0);
+    headingRef.current?.focus({ preventScroll: true });
   }, [slug]);
 
   if (!project) {
@@ -65,18 +76,43 @@ export default function ProjectDetail() {
           lists don't carry over when you click Previous/Next. */}
       <main key={slug} className="bg-paper text-ink">
         <div className="mx-auto max-w-300 px-5 pt-8 pb-10 md:px-10 md:pt-14 md:pb-16">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-3 font-sans text-sm text-ink-muted">
-            <Link to="/projects" className={`group rounded-full outline-none ${focusRing}`}>
-              <span className={pillFillFromRight}>← All projects</span>
-            </Link>
-            {genreLabel && (
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-peach-ink md:text-[13px]">
-                {genreLabel}
-              </span>
-            )}
+          {/* Breadcrumb (WAI-ARIA pattern): an ordered list, separators hidden from
+              screen readers, current page marked with aria-current. The genre
+              links back to the Projects page with that dropdown open. */}
+          <nav aria-label="Breadcrumb">
+            <ol className="flex min-w-0 items-center gap-1.5 md:gap-2">
+              <li className="shrink-0">
+                <Link to="/projects" className={crumbLinkClass}>Projects</Link>
+              </li>
+              {genreLabel && (
+                <>
+                  <li aria-hidden="true" className="shrink-0 text-brand">
+                    <ChevronRight size={14} />
+                  </li>
+                  <li className="shrink-0">
+                    <Link to={`/projects?genre=${project.genre}`} className={crumbLinkClass}>
+                      {genreLabel}
+                    </Link>
+                  </li>
+                </>
+              )}
+              <li aria-hidden="true" className="shrink-0 text-brand">
+                <ChevronRight size={14} />
+              </li>
+              {/* min-w-0 + truncate: a long title shrinks to "…" instead of wrapping */}
+              <li className="min-w-0">
+                <span aria-current="page" className={`${crumbClass} block truncate text-peach-ink`}>
+                  {title}
+                </span>
+              </li>
+            </ol>
           </nav>
 
-          <h1 className="shadow-into-light mt-6 mb-3 text-[44px] leading-[1.05] md:mt-8 md:mb-4 md:text-[80px]">
+          <h1
+            ref={headingRef}
+            tabIndex={-1}
+            className="shadow-into-light mt-4 mb-3 focus:outline-none text-[44px] leading-[1.05] md:mt-6 md:mb-4 md:text-[80px]"
+          >
             {title}
           </h1>
           {summary && (
