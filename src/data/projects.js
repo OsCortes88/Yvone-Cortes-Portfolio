@@ -351,12 +351,26 @@ Outside of the video editor role, I supported throughout the pre-production phas
   {
     slug: "october-alessia-cara",
     title: "October - Alessia Cara",
+    youtubeId: "pPa_CF7Q6_w",
+    role: ["Cinematographer", "Lead Video Editor"],
     genre: "music-videos",
-    role: "Editor",
-    year: 2023,
+    year: 2020,
+    runtime: "3:53",
+    tools: ["WeVideo"],
+    skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "​A music video for Alessia Cara song, October. All the footage was captured and edited by Yvone.​",
-    youtubeId: "pPa_CF7Q6_w",
+    summary: "I would listen to this song on repeat during my art class in high school. And then it hit me: why not make a music video? ",
+    objective: "Capture my senior year of high school in one song.",
+    myMark: [
+      {
+        body: `I recorded football games, fieldtrips, Homecoming, a parade, the ocean, and the 100 year anniversary of my school. After gathering all that footage together, I edited it and created this music video, using WeVideo.`
+      }
+    ],
+    results: `A music video that won 3rd place in my local Film Festival. `,
+    awards: [
+      { name: "3rd Place", event: "Salinas Valley Film Festival", year: 2020 },
+    ],
   },
 
   // Non-Narrative
