@@ -98,11 +98,12 @@ export default function Home() {
               About
             </Link>
           </div>
-          <VideoPlayer
-            videoURL={
-              "https://www.youtube.com/embed/umA-x2U8Fp0?si=nnpt7TnCNAyGnObU"
-            }
-          />
+          <div className="flex w-full items-center justify-center p-4">
+            <div className="aspect-video w-full overflow-hidden rounded-3xl shadow-lg md:w-3/4 lg:w-1/2">
+              {/* TODO: replace "TODO" with the video's real title (used for screen readers) */}
+              <VideoPlayer youtubeId="umA-x2U8Fp0" title="Reel Demo 2025 Yvone Cortes" />
+            </div>
+          </div>
         </section>
 
         <section

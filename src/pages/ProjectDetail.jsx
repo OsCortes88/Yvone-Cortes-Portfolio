@@ -15,6 +15,7 @@ import {
   getAdjacentProjects,
   getProjectBySlug,
 } from "../utils/projectHelpers";
+import VideoPlayer from "../components/VideoPlayer";
 
 // Static data, so build the lookup once at module level.
 const genreLabels = Object.fromEntries(genres.map((g) => [g.id, g.label]));
@@ -86,15 +87,7 @@ export default function ProjectDetail() {
 
           {youtubeId && (
             <div className="mt-8 aspect-video overflow-hidden rounded-xl border border-line bg-line md:mt-10 md:rounded-2xl">
-              {/* youtube-nocookie: no YouTube cookies until the visitor presses play */}
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
-                title={`${title} (video)`}
-                className="block size-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
+              <VideoPlayer youtubeId={youtubeId} title={title} thumbnail={project.thumbnail} />
             </div>
           )}
 
