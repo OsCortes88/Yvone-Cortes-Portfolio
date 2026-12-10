@@ -29,11 +29,8 @@ const genreLabels = Object.fromEntries(genres.map((g) => [g.id, g.label]));
 const crumbText =
   "font-mono text-xs font-semibold uppercase tracking-wider md:text-[13px]";
 const crumbClass = `${crumbText} inline-flex min-h-9 items-center rounded-lg px-2.5`;
-// Links are tags styled like the genre dropdown icons: lavender with indigo
-// text (4.83:1), filling indigo on hover (5.95:1). Peach-ink text would only
-// be 4.19:1 on lavender, so it's kept for the current page, which sits on the
-// page background and has no tag shape (= not clickable).
-const crumbLinkClass = `${crumbClass} bg-brand text-paper transition-colors hover:bg-line hover:text-brand motion-reduce:transition-none md:px-3 ${focusRing}`;
+
+const crumbLinkClass = `${crumbClass} text-white transition-colors hover:bg-brand hover:text-white motion-reduce:transition-none md:px-3 ${focusRing}`;
 
 export default function ProjectDetail() {
   const { slug } = useParams();
@@ -134,7 +131,7 @@ export default function ProjectDetail() {
                 <li className="min-w-0">
                   <span
                     aria-current="page"
-                    className={`${crumbText} block truncate text-line`}
+                    className={`${crumbText} block truncate text-white/90`}
                   >
                     {title}
                   </span>
@@ -159,7 +156,7 @@ export default function ProjectDetail() {
         </section>
         <div className="mx-auto max-w-300 px-5 pt-8 pb-10 md:px-10 md:pt-14 md:pb-16">
           {youtubeId && (
-            <div className="mt-8 aspect-video overflow-hidden rounded-xl border border-line bg-line md:mt-10 md:rounded-2xl">
+            <div className="aspect-video overflow-hidden rounded-xl border border-line bg-line md:rounded-2xl">
               <VideoPlayer
                 youtubeId={youtubeId}
                 title={title}
