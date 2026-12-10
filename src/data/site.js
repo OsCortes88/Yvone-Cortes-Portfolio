@@ -11,7 +11,7 @@ export const SITE_NAME = "Yvone Cortes";
  * Link-preview images live in public/previews/ (public = stable URL, no build
  * hash). 1200x630 is the size LinkedIn/Slack/iMessage previews expect.
  */
-export const DEFAULT_PREVIEW_IMAGE = "previews/Home.jpg";
+export const DEFAULT_PREVIEW_IMAGE = "previews/home.png";
 
 const { origin, pathname: basePath } = new URL(`${SITE_URL}/`); // basePath = "/Yvone-Cortes-Portfolio/"
 
@@ -20,7 +20,7 @@ const { origin, pathname: basePath } = new URL(`${SITE_URL}/`); // basePath = "/
  *   "https://i.ytimg.com/…"                  → unchanged
  *   "/Yvone-Cortes-Portfolio/assets/x.jpg"   → origin + path (imported assets already include the base)
  *   "/projects/x"                            → SITE_URL + "/projects/x" (router paths don't)
- *   "previews/home.jpg"                      → SITE_URL + "/previews/home.jpg" (files in public/)
+ *   "previews/home.png"                      → SITE_URL + "/previews/home.png" (files in public/)
  */
 export const absoluteUrl = (pathOrUrl) => {
   if (/^https?:\/\//.test(pathOrUrl)) return pathOrUrl;
@@ -41,7 +41,7 @@ export const pageUrl = (path) =>
  * @property {string}  [title]        "Projects" → "Projects - Yvone Cortes". Omit for just the site name.
  * @property {string}  [description]  ~150 characters: shown under the link in Google and previews.
  * @property {string}  [path]         Route, e.g. "/projects". Used for canonical and og:url.
- * @property {string}  [image]        Path in public/ ("previews/home.jpg") or a full URL.
+ * @property {string}  [image]        Path in public/ ("previews/home.png") or a full URL.
  * @property {boolean} [noindex]      Keep the page out of search results.
  */
 
@@ -71,7 +71,10 @@ export const headTags = ({
     ["meta", { property: "og:site_name", content: SITE_NAME }],
     ["meta", { property: "og:type", content: "website" }],
     ["meta", { property: "og:title", content: fullTitle }],
-    description && ["meta", { property: "og:description", content: description }],
+    description && [
+      "meta",
+      { property: "og:description", content: description },
+    ],
     ["meta", { property: "og:url", content: url }],
     ["meta", { property: "og:image", content: absoluteUrl(image) }],
     ["meta", { name: "twitter:card", content: "summary_large_image" }],
