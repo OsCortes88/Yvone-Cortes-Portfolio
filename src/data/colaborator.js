@@ -1,6 +1,7 @@
 import JasmynRamirezProfilePic from "../assets/profilePics/jasmyn-ramirez.png";
 import VivianaFaustoProfilePic from "../assets/profilePics/viviana-fausto.png";
 import NoemiBecerraProfilePic from "../assets/profilePics/noemi-becerra.png";
+import JohnMcDonoughProfilePic from "../assets/profilePics/john-mcdonough.png";
 
 // Everyone who can show up in a project's credits, keyed by id.
 // Projects point at these ids (`credits[].colaborators[].colaborator`), so a new photo or
@@ -38,6 +39,6 @@ export const colaborators = {
   "austin-king": { name: "Austin King" },
   "noemi-becerra": { name: "Noemi Becerra", photo: NoemiBecerraProfilePic, linkedin: "https://www.linkedin.com/in/noemi-becerra/" },
   "viviana-fausto": { name: "Viviana Fausto", photo: VivianaFaustoProfilePic, linkedin: "https://www.linkedin.com/in/viviana-fausto-25943323b/" },
-  "jack-mcdonough": { name: "Jack McDonough" }
+  "john-mcdonough": { name: "John McDonough", photo: JohnMcDonoughProfilePic, linkedin: "https://www.linkedin.com/in/john-mcdonough-8b47a4278/" },
 
 };

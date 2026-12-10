@@ -395,10 +395,10 @@ Outside of the video editor role, I supported throughout the pre-production phas
       { role: "Cinematography", colaborators: [
         { colaborator: "viviana-fausto" },
         { colaborator: "noemi-becerra" },
-        { colaborator: "jack-mcdonough" },
+        { colaborator: "john-mcdonough" },
       ] },
       { role: "Voice Actor", colaborators: [
-        { colaborator: "jack-mcdonough" }
+        { colaborator: "john-mcdonough" }
       ] },
       { role: "Actors", colaborators: [
         { colaborator: "viviana-fausto" },
