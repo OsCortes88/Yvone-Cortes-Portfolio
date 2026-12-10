@@ -4,6 +4,7 @@ import Projects from "./pages/Projects";
 import Navbar from "./components/Navbar";
 import Filmography from "./pages/Filmography";
 import About from "./pages/About";
+import ProjectDetail from "./pages/ProjectDetail";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:slug" element={<ProjectDetail />} />
           <Route path="/filmography" element={<Filmography />} />
           <Route path="/about" element={<About />} />
         </Routes>

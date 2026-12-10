@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
+import PageMeta from "../components/PageMeta";
+import { pageMeta } from "../data/pageMeta";
 import Testimonials from "../components/Testimonials";
 import VideoPlayer from "../components/VideoPlayer";
 import YvoneCortesProfilePic from "../assets/profilePics//yvone-cortes-pic.png";
@@ -7,9 +9,11 @@ import YvoneCortesProfilePic from "../assets/profilePics//yvone-cortes-pic.png";
 export default function Home() {
   return (
     <>
+      {/* No title: the home page tab is just "Yvone Cortes" */}
+      <PageMeta {...pageMeta.home} />
       <header
         style={{
-          backgroundImage: `url(${import.meta.env.BASE_URL}banner.png)`,
+          backgroundImage: `url(${import.meta.env.BASE_URL}banner.webp)`,
         }}
         className="flex items-center justify-center bg-cover bg-center min-h-[35vh] w-full"
       >
@@ -98,11 +102,14 @@ export default function Home() {
               About
             </Link>
           </div>
-          <VideoPlayer
-            videoURL={
-              "https://www.youtube.com/embed/umA-x2U8Fp0?si=nnpt7TnCNAyGnObU"
-            }
-          />
+          <div className="flex w-full items-center justify-center p-4">
+            <div className="aspect-video w-full overflow-hidden rounded-3xl shadow-lg md:w-3/4 lg:w-1/2">
+              <VideoPlayer
+                youtubeId="umA-x2U8Fp0"
+                title="Reel Demo 2025 Yvone Cortes"
+              />
+            </div>
+          </div>
         </section>
 
         <section

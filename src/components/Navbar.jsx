@@ -3,18 +3,11 @@ import { NavLink, useLocation } from "react-router-dom";
 
 const links = [
   { to: "/", label: "Home" },
-  // { to: "/projects", label: "Projects" },
+  { to: "/projects", label: "Projects" },
   // { to: "/about", label: "About" },
 ];
 // Re-enable with the "Get in touch" button below once the Contact page exists
 // const contact = { to: "/contact", label: "Get in touch" };
-
-const pageTitles = {
-  "/": "Home",
-  "/projects": "Projects",
-  "/about": "About",
-  "/contact": "Contact",
-};
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
@@ -30,12 +23,6 @@ export default function Navbar() {
     setIsOpen(false);
   }
 
-  // Update the tab title whenever the route changes
-  useEffect(() => {
-    const pageName = pageTitles[pathname] ?? "Projects";
-    document.title = `${pageName} - Yvone Cortes`;
-  }, [pathname]);
-
   // Close the mobile menu on Escape
   useEffect(() => {
     if (!isOpen) return;
@@ -43,6 +30,12 @@ export default function Navbar() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [isOpen]);
+
+  // NavLink marks a link active for its own page AND everything under it
+  // (/projects stays highlighted on /projects/some-slug). aria-current="page"
+  // should mean "this exact page", so section matches get "true" instead.
+  // NavLink only applies the attribute while the link is active.
+  const currentFor = (to) => (pathname === to ? "page" : "true");
 
   const linkStyles = ({ isActive }) =>
     [
@@ -78,7 +71,7 @@ export default function Navbar() {
         {/* Desktop links */}
         <div className="hidden md:flex items-center gap-7 text-[15px]">
           {links.map(({ to, label }) => (
-            <NavLink key={to} to={to} className={linkStyles}>
+            <NavLink key={to} to={to} className={linkStyles} aria-current={currentFor(to)}>
               {label}
             </NavLink>
           ))}
@@ -125,7 +118,7 @@ export default function Navbar() {
         <div className="overflow-hidden">
           <div className="flex flex-col text-center gap-1 border-t border-line bg-paper px-5 pt-2 pb-5">
             {links.map(({ to, label }) => (
-              <NavLink key={to} to={to} className={linkStyles}>
+              <NavLink key={to} to={to} className={linkStyles} aria-current={currentFor(to)}>
                 {label}
               </NavLink>
             ))}
