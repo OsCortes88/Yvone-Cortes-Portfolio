@@ -8,7 +8,7 @@ export default function CreditsList({ credits }) {
         <section key={group.role} aria-labelledby={`credits-${group.role}`}>
           <h3
             id={`credits-${group.role}`}
-            className="mb-3 font-mono text-xs uppercase tracking-wider text-brand"
+            className="mb-3 font-mono text-xs uppercase tracking-wider text-peach-ink"
           >
             {group.role}
           </h3>

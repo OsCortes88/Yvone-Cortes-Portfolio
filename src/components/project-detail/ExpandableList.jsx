@@ -9,9 +9,14 @@ export default function ExpandableList({ items, initial = 1, label }) {
 
   return (
     <>
-      <ul className="flex flex-col gap-1">
+      {/* Chips: the modal X button's look (paper fill, line border) at the
+          skills chips' size. Not interactive, so no hover state. */}
+      <ul className="flex flex-wrap gap-1.5">
         {shown.map((item) => (
-          <li key={item} className="font-sans text-[15px] font-semibold text-ink md:text-base">
+          <li
+            key={item}
+            className="rounded-full border border-line bg-paper px-3 py-1 font-sans text-[13px] text-ink"
+          >
             {item}
           </li>
         ))}
@@ -21,7 +26,7 @@ export default function ExpandableList({ items, initial = 1, label }) {
           type="button"
           aria-expanded={expanded}
           onClick={() => setExpanded((e) => !e)}
-          className={`mt-1 min-h-8 cursor-pointer self-start rounded-full border border-line bg-paper px-3 font-sans text-[13px] font-semibold text-brand hover:bg-line ${focusRing}`}
+          className={`inline-flex min-h-8 cursor-pointer items-center self-start rounded font-sans text-[13px] font-semibold text-brand underline-offset-4 hover:text-brand-hover hover:underline ${focusRing}`}
         >
           {expanded ? "Show less" : `+${hiddenCount} more`}
           <span className="sr-only"> {label}</span>

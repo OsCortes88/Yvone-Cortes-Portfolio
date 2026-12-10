@@ -9,7 +9,7 @@ export default function SkillsCard({ skills = [] }) {
       </h2>
       <ul className="mt-3.5 flex flex-wrap gap-2">
         {skills.map((skill) => (
-          <li key={skill} className="rounded-full border border-line px-3 py-1 font-sans text-[13px] text-ink">
+          <li key={skill} className="rounded-full border border-line bg-paper px-3 py-1 font-sans text-[13px] text-ink">
             {skill}
           </li>
         ))}

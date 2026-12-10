@@ -24,13 +24,13 @@ export default function ColaboratorRow({ colaboratorId, subtitle, size = "md" })
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="truncate font-sans text-[15px] font-semibold text-brand hover:text-brand-hover hover:underline"
+            className="truncate font-sans text-[15px] text-brand hover:text-brand-hover hover:underline"
           >
             {colaborator.name}
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         ) : (
-          <span className="truncate font-sans text-[15px] font-semibold text-ink">
+          <span className="truncate font-sans text-[15px] text-ink">
             {colaborator.name}
           </span>
         )}
