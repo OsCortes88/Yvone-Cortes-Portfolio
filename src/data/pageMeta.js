@@ -4,7 +4,7 @@
 // Project pages build theirs from projects.js via projectPageMeta().
 //
 // To give a page its own link-preview image, put a 1200x630 JPG in
-// public/previews/ and add it here, e.g.  image: "previews/home.jpg"
+// public/previews/ and add it here, e.g.  image: "previews/home.png"
 
 /** @type {Record<string, import("./site.js").PageMetaInput>} */
 export const pageMeta = {
@@ -13,7 +13,7 @@ export const pageMeta = {
     // TODO: replace with Yvone's own description (~150 characters)
     description:
       "Yvone Cortes is a video editor, mentor and content creator focused on film and entertainment.",
-    image: "previews/Home.jpg",
+    image: "previews/home.png",
   },
   projects: {
     title: "Projects",
@@ -25,13 +25,15 @@ export const pageMeta = {
     title: "About",
     path: "/about",
     // TODO: replace with the real description once this page has content
-    description: "Sample description for the About page of Yvone Cortes's portfolio.",
+    description:
+      "Sample description for the About page of Yvone Cortes's portfolio.",
   },
   filmography: {
     title: "Filmography",
     path: "/filmography",
     // TODO: replace with the real description once this page has content
-    description: "Sample description for the Filmography page of Yvone Cortes's portfolio.",
+    description:
+      "Sample description for the Filmography page of Yvone Cortes's portfolio.",
   },
 };
 
