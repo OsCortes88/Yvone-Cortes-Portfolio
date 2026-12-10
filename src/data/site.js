@@ -11,7 +11,7 @@ export const SITE_NAME = "Yvone Cortes";
  * Link-preview images live in public/previews/ (public = stable URL, no build
  * hash). 1200x630 is the size LinkedIn/Slack/iMessage previews expect.
  */
-export const DEFAULT_PREVIEW_IMAGE = "previews/default.jpg";
+export const DEFAULT_PREVIEW_IMAGE = "previews/Home.jpg";
 
 const { origin, pathname: basePath } = new URL(`${SITE_URL}/`); // basePath = "/Yvone-Cortes-Portfolio/"
 

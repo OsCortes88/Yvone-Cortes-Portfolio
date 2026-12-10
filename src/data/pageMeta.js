@@ -13,6 +13,7 @@ export const pageMeta = {
     // TODO: replace with Yvone's own description (~150 characters)
     description:
       "Yvone Cortes is a video editor, mentor and content creator focused on film and entertainment.",
+    image: "previews/Home.jpg",
   },
   projects: {
     title: "Projects",
