@@ -91,7 +91,7 @@ export const projects = [
     featured: 1,
     // --- detail page (example content, replace with Yvone's) ---
     summary: "My senior capstone was not just a school project, but it serves as a spotlight. It brings awareness to the story of millions of people who are diagnosed with critical illnesses. This short film brings light to the personal journey that my collaborator, Jazmyn Ramirez, went through when she fought against retroperitoneal paraganglioma.",
-    runtime: "7:37",
+    runtime: "7:38",
     tools: ["Adobe Premier Pro"],
     skills: ["Narrative pacing", "Color grading", "Sound design", "Collaboration"],
         credits: [
@@ -133,10 +133,12 @@ Outside of the video editor role, I supported throughout the pre-production phas
     
     Has been an award winner for 5 festivals and a film festival selected 14 times!`,
     awards: [
-      { name: "Best Editing", event: "Example Film Festival", year: 2024 },
-      { name: "Audience Choice", event: "Example Showcase", year: 2024 },
-      { name: "Best Short", event: "Example Fest", year: 2024 },
-      { name: "Official Selection", event: "Another Festival", year: 2025 },
+      { name: "Grand Prize", event: "Beacon Film Festival", year: 2024 },
+      { name: "Audience Award", event: "Best Mexico Day Film, Poppy Jasper International Film Festival", year: 2024 },
+      { name: "Best College Film", event: "NORCAL, Poppy Jasper International Film Festival", year: 2024 },
+      { name: "Best Drama Film", event: "Monterey County Arts Expo", year: 2024 },
+      { name: "Best Student Film", event: "LA Sun Film Festival", year: 2024},
+
     ],
     nominations: 3,
   },
@@ -147,9 +149,9 @@ Outside of the video editor role, I supported throughout the pre-production phas
     role: ["Writer", "Director", "Lead Video Editor"],
     genre: "short-films",
     year: 2021,
-    runtime: "TODO",
+    runtime: "14:44",
     tools: ["Adobe Premier Pro"],
-    skills: ["TODO", "TODO", "TODO", "TODO"],
+    // skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "​Being stuck in her set routine, Amber loses her purpose and sense of self. Feeling lost, she ends up in a conversation with her more positive self. Both have a deep conversation that guides Amber into finding the way out of her melancholic feeling.​",
     summary: "Being stuck in her set routine, Amber loses her purpose and sense of self. Feeling lost, she ends up in a conversation with her more positive self. Both have a deep conversation that guides Amber into finding the way out of her melancholic feeling.​",
@@ -170,7 +172,7 @@ Outside of the video editor role, I supported throughout the pre-production phas
     year: 2023,
     runtime: "6:37",
     tools: ["Adobe Premier Pro", "Davinci Resolve"],
-    skills: ["TODO", "TODO", "TODO", "TODO"],
+    // skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "Student cut of the short film Bingo Night (2014) by Jordan Liebowitz. This is not the full short film.​​",
     summary: "Using the original footage of the short film Bingo Night (2014) by Jordan Liebowitz, I created my own version of this short. ​​",
@@ -192,7 +194,7 @@ Outside of the video editor role, I supported throughout the pre-production phas
     year: 2023,
     runtime: "7:03",
     tools: ["Adobe Premier Pro", "Davinci Resolve"],
-    skills: ["TODO", "TODO", "TODO", "TODO"],
+    // skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb: "​Student edit for some scenes from a film called Vincent. ​",
     summary: "Using the raw footage of the short film, Vincent (2016), I created my own slowed down version.",
     objective: "Make my own, emotional motion cut of the first half of the short film, Vincent (2016)",
@@ -213,7 +215,7 @@ Outside of the video editor role, I supported throughout the pre-production phas
     year: 2023,
     runtime: "3:44",
     tools: ["Adobe Premier Pro", "Davinci Resolve"],
-    skills: ["TODO", "TODO", "TODO", "TODO"],
+    // skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "​​​A short action film using footage from The Hold Up (1979). Student-made.",
     summary: "Created my own version of the short film The Hold Up (1979)​​",
@@ -232,9 +234,9 @@ Outside of the video editor role, I supported throughout the pre-production phas
     role: ["Lead Video Editor"],
     genre: "interviews",
     year: 2023,
-    runtime: "4:17",
+    runtime: "4:18",
     tools: ["Adobe Premier Pro", "Davinci Resolve"],
-    skills: ["TODO", "TODO", "TODO", "TODO"],
+    // skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "​Student edit of an interview. The interviewee, Tyler, is a high school football player diving into his experience on his school team.​​",
     summary: "What are the traditions of high school football teams at other schools?​​",
@@ -253,7 +255,7 @@ Outside of the video editor role, I supported throughout the pre-production phas
     year: 2020,
     runtime: "5:00",
     tools: ["WeVideo"],
-    skills: ["TODO", "TODO", "TODO", "TODO"],
+    // skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "​​An interview with Noah Harpster, an actor, writer, producer, and director. We talk about the film of A Beautiful Day in the Neighborhood (2019), where he was one of the writers.",
     summary: "I had the honor to chat with Noah Harpster, one of the screenplay writers for the film A Beautiful Day in the Neighborhood. ",
@@ -274,7 +276,7 @@ Outside of the video editor role, I supported throughout the pre-production phas
     year: 2026,
     runtime: "1:00",
     tools: ["Davinci Resolve" , "Canva"],
-    skills: ["TODO", "TODO", "TODO", "TODO"],
+    // skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "​A recap event for the ribbon-cutting of the Hampton Inn & Suites by Hilton Salinas. I captured and edited highlights of the events, including the food and speakers. Congratulations Hampton!​",
     summary: "With the new look of the hotel, the Salinas Valley Chamber of Commerce celebrated this accomplishment with a ribbon cutting.",
@@ -291,9 +293,9 @@ Outside of the video editor role, I supported throughout the pre-production phas
     role: ["Cinematographer", "Lead Video Editor"],
     genre: "event-recaps",
     year: 2026,
-    runtime: "0:45",
+    runtime: "0:46",
     tools: ["Davinci Resolve", "Canva"],
-    skills: ["TODO", "TODO", "TODO", "TODO"],
+    // skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "​I filmed and edited a quick recap of the highlights for the Salinas Diamond Financial Group ribbon-cutting.​",
     summary: "The grand open of Diamond Financial Group was celebrated with a ribbon cutting.",
@@ -314,7 +316,7 @@ Outside of the video editor role, I supported throughout the pre-production phas
     year: 2026,
     runtime: "0:53",
     tools: ["Davinci Resolve", "Canva"],
-    skills: ["TODO", "TODO", "TODO", "TODO"],
+    // skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "​Captured and edited the ribbon cutting for the Pacific Valley Bank.​",
     summary: "With the new relocation of the bank, the Salinas Pacific Valley Bank celebrated the Salinas Chamber of Commerce with a ribbon cutting.",
@@ -338,9 +340,9 @@ Outside of the video editor role, I supported throughout the pre-production phas
     youtubeId: "bWYpOacWDCk",
     featured: 3,
     summary: "After watching the documentary Koyaanisqatsi (1982), I envisioned the clips working with the Bo Burnham song, Goodbye.",
-    runtime: "4:21",
+    runtime: "4:22",
     tools: ["Adobe Premier Pro"],
-    skills: ["TODO", "TODO", "TODO", "TODO"],
+    // skills: ["TODO", "TODO", "TODO", "TODO"],
     objective:
       `Make a music video that showcases how the world is slowly spiraling due to lack of attention to mother nature. `,
     myMark: [
@@ -355,9 +357,9 @@ Outside of the video editor role, I supported throughout the pre-production phas
     role: ["Cinematographer", "Lead Video Editor"],
     genre: "music-videos",
     year: 2020,
-    runtime: "3:53",
+    runtime: "3:54",
     tools: ["WeVideo"],
-    skills: ["TODO", "TODO", "TODO", "TODO"],
+    // skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "​A music video for Alessia Cara song, October. All the footage was captured and edited by Yvone.​",
     summary: "I would listen to this song on repeat during my art class in high school. And then it hit me: why not make a music video? ",
@@ -386,7 +388,7 @@ Outside of the video editor role, I supported throughout the pre-production phas
     summary: "Created this fictional ad for the Digital NEST Mug. After taking a long break from creating video, this served as a project to get back into what I love doing. ",
     runtime: "1:01",
     tools: ["Adobe Premier Pro", "Canva"],
-    skills: ["TODO", "TODO", "TODO", "TODO"],
+    // skills: ["TODO", "TODO", "TODO", "TODO"],
     credits: [
       { role: "Directors", colaborators: [
         { colaborator: "viviana-fausto" },
@@ -425,7 +427,7 @@ Outside of the video editor role, I supported throughout the pre-production phas
     year: 2022,
     runtime: "2:11",
     tools: ["Adobe Premier Pro", "Pexels", "YouTube Audio"],
-    skills: ["TODO", "TODO", "TODO", "TODO"],
+    // skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb: "​A non-narrative film made with stock footage found on Pexels. ​​",
     summary: "What happens while you are standing still? Does the world keep moving on? ​​",
     objective: "Use images and videos to create a story with a clear theme without using dialogue and having it be narrative.",
@@ -442,7 +444,7 @@ Outside of the video editor role, I supported throughout the pre-production phas
     genre: "non-narrative",
     runtime: "2:09",
     tools: ["Adobe Premier Pro", "Pexels", "Pinterest", "YouTube Audio"],
-    skills: ["TODO", "TODO", "TODO", "TODO"],
+    // skills: ["TODO", "TODO", "TODO", "TODO"],
     year: 2022,
     blurb:
       '​n inspiration book: a possible film/ TV show with a collection of images. ​Logline: "When an apocalyptic warrior girl snaps to our reality, it is up to a middle-aged lonely lumberjack to confront the authorities from the present and future that are hunting her.”​',
@@ -462,7 +464,7 @@ Outside of the video editor role, I supported throughout the pre-production phas
     year: 2023,
     runtime: "5:20",
     tools: ["Adobe Premier Pro", "Adobe Audition", "YouTube Audio"],
-    skills: ["TODO", "TODO", "TODO", "TODO"],
+    // skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "​​​A radio show that was created for an Audio Production class. This is a fictional show with a show and an advertisement.",
     summary: "I always wondered what it takes to make a podcast, so I gave it a try.",
@@ -483,7 +485,7 @@ Outside of the video editor role, I supported throughout the pre-production phas
     year: 2022,
     runtime: "0:31",
     tools: ["Adobe After Effects", "Microsoft Surface Paint 3D"],
-    skills: ["TODO", "TODO", "TODO", "TODO"],
+    // skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "A quick animation about food. The main focus of creating this video was to learn how to transition from one image to the next in a creative way.​​",
     summary: "I wanted to animate all of my favorite snacks and foods together.​",
@@ -503,7 +505,7 @@ Outside of the video editor role, I supported throughout the pre-production phas
     year: 2022,
     runtime: "0:20",
     tools: ["Adobe After Effects", "Microsoft Surface Paint 3D"],
-    skills: ["TODO", "TODO", "TODO", "TODO"],
+    // skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb: "​A short animation of words.​​",
     summary: "How can I make a visually smooth transition with two words that are opposite of each other? ​",
     objective: "Make an animated transition for two words.",
@@ -521,7 +523,7 @@ Outside of the video editor role, I supported throughout the pre-production phas
     year: 2022,
     runtime: "0:10",
     tools: ["Adobe After Effects", "Microsoft Surface Paint 3D"],
-    skills: ["TODO", "TODO", "TODO", "TODO"],
+    // skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "​A motion graphics logo of a fictional company. All the images where animated with Microsoft Surface Paint 3D and edited in Adobe After Effects.​​",
     summary: "Back in high school, I created a logo for a fictional business. After creating that logo, I had the desire to make it into a motion graphic clip, in case I ever want to actually make this fictional business real.​",
@@ -540,7 +542,7 @@ Outside of the video editor role, I supported throughout the pre-production phas
     year: 2022,
     runtime: "0:20",
     tools: ["Adobe After Effects", "Microsoft Surface Paint 3D"],
-    skills: ["TODO", "TODO", "TODO", "TODO"],
+    // skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "​This is an animation of a quote from John Barrymore. Used After Effects to create the animation.​",
     summary: "​Created a motion graphic inspired by the John Barrymore quote Happiness Through a Door.",
@@ -559,7 +561,7 @@ Outside of the video editor role, I supported throughout the pre-production phas
     year: 2022,
     runtime: "0:30",
     tools: ["Adobe After Effects", "Microsoft Surface Paint 3D"],
-    skills: ["TODO", "TODO", "TODO", "TODO"],
+    // skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb:
       "​This is an animation of a quote from John Barrymore. Used After Effects to create the animation.​",
     summary: "Why not create a funny video using cutout? ",
