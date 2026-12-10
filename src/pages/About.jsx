@@ -1,3 +1,10 @@
+import PageMeta from "../components/PageMeta";
+import { pageMeta } from "../data/pageMeta";
+
 export default function About() {
-  return <></>;
+  return (
+    <>
+      <PageMeta {...pageMeta.about} />
+    </>
+  );
 }

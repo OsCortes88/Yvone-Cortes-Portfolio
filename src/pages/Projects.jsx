@@ -1,26 +1,20 @@
 import Footer from "../components/Footer";
+import PageMeta from "../components/PageMeta";
+import { pageMeta } from "../data/pageMeta";
 import FeaturedProjects from "../components/projects/FeaturedProjects";
 import GenreAccordion from "../components/projects/GenreAccordion";
 import { genres, projects } from "../data/projects";
-import { groupByGenre } from "../utils/projectHelpers";
-import { getFeaturedProjects } from "../utils/projectHelpers";
+import { getFeaturedProjects, groupByGenre } from "../utils/projectHelpers";
 
 // Data is static, so derive once at module level instead of every render.
 const featuredProjects = getFeaturedProjects(projects);
 const projectsByGenre = groupByGenre(projects);
 const genreLabels = Object.fromEntries(genres.map((g) => [g.id, g.label]));
 
-const description =
-  "Selected work from Yvone Cortes, a video editor focused on film and entertainment: short films, music videos, interviews and more.";
-
 export default function Projects() {
   return (
     <>
-      {/* React 19 hoists these into <head> while this page is mounted */}
-      <meta name="description" content={description} />
-      <meta property="og:title" content="Projects - Yvone Cortes" />
-      <meta property="og:description" content={description} />
-      <meta property="og:type" content="website" />
+      <PageMeta {...pageMeta.projects} />
 
       <main className="bg-paper text-ink">
         <section

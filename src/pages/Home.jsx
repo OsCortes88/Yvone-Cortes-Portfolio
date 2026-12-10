@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
+import PageMeta from "../components/PageMeta";
+import { pageMeta } from "../data/pageMeta";
 import Testimonials from "../components/Testimonials";
 import VideoPlayer from "../components/VideoPlayer";
 import YvoneCortesProfilePic from "../assets/profilePics//yvone-cortes-pic.png";
@@ -7,6 +9,8 @@ import YvoneCortesProfilePic from "../assets/profilePics//yvone-cortes-pic.png";
 export default function Home() {
   return (
     <>
+      {/* No title: the home page tab is just "Yvone Cortes" */}
+      <PageMeta {...pageMeta.home} />
       <header
         style={{
           backgroundImage: `url(${import.meta.env.BASE_URL}banner.png)`,

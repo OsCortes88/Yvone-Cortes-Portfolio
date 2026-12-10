@@ -9,11 +9,14 @@ import SkillsCard from "../components/project-detail/SkillsCard";
 import AwardsCard from "../components/project-detail/AwardsCard";
 import ProjectPager from "../components/project-detail/ProjectPager";
 import VideoPlayer from "../components/VideoPlayer";
+import PageMeta from "../components/PageMeta";
+import { projectPageMeta } from "../data/pageMeta";
 import { genres, projects } from "../data/projects";
 import {
   focusRing,
   getAdjacentProjects,
   getProjectBySlug,
+  projectPath,
 } from "../utils/projectHelpers";
 
 // Static data, so build the lookup once at module level.
@@ -44,7 +47,8 @@ export default function ProjectDetail() {
   if (!project) {
     return (
       <main className="mx-auto max-w-300 px-5 py-20 md:px-10">
-        <title>Project not found - Yvone Cortes</title>
+        {/* noindex: a "not found" page shouldn't show up in search results */}
+        <PageMeta title="Project not found" path={projectPath(slug)} noindex />
         <h1 className="shadow-into-light text-[44px] md:text-[64px]">Project not found</h1>
         <p className="mt-2 font-sans text-ink-muted">That project doesn't exist or was moved.</p>
         <Link to="/projects" className={`mt-6 inline-block font-sans font-semibold text-brand ${focusRing}`}>
@@ -66,11 +70,7 @@ export default function ProjectDetail() {
 
   return (
     <>
-      {/* React 19 hoists these into <head> while this page is mounted */}
-      <title>{`${title} - Yvone Cortes`}</title>
-      {summary && <meta name="description" content={summary} />}
-      <meta property="og:title" content={`${title} - Yvone Cortes`} />
-      {summary && <meta property="og:description" content={summary} />}
+      <PageMeta {...projectPageMeta(project)} />
 
       {/* key={slug}: a fresh subtree per project, so open modals and expanded
           lists don't carry over when you click Previous/Next. */}
