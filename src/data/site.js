@@ -7,6 +7,15 @@ export const SITE_URL = "https://oscortes88.github.io/Yvone-Cortes-Portfolio";
 
 export const SITE_NAME = "Yvone Cortes";
 
+/** Profile links. Used on the Contact page and in the home page's structured data. */
+export const socials = [
+  { label: "YouTube", href: "https://www.youtube.com/@YourCinematicVisuals" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/yvone-cortes/" },
+];
+
+/** Resume PDF in public/. Drop the file in as public/resume.pdf. */
+export const RESUME_FILE = "resume.pdf";
+
 /**
  * Link-preview images live in public/previews/ (public = stable URL, no build
  * hash). 1200x630 is the size LinkedIn/Slack/iMessage previews expect.
@@ -71,10 +80,7 @@ export const headTags = ({
     ["meta", { property: "og:site_name", content: SITE_NAME }],
     ["meta", { property: "og:type", content: "website" }],
     ["meta", { property: "og:title", content: fullTitle }],
-    description && [
-      "meta",
-      { property: "og:description", content: description },
-    ],
+    description && ["meta", { property: "og:description", content: description }],
     ["meta", { property: "og:url", content: url }],
     ["meta", { property: "og:image", content: absoluteUrl(image) }],
     ["meta", { name: "twitter:card", content: "summary_large_image" }],
