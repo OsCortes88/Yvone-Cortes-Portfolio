@@ -5,6 +5,7 @@ import { pageMeta } from "../data/pageMeta";
 import Testimonials from "../components/Testimonials";
 import VideoPlayer from "../components/VideoPlayer";
 import YvoneCortesProfilePic from "../assets/profilePics//yvone-cortes-pic.png";
+import SelectedWork from "../components/SelectedWork";
 
 export default function Home() {
   return (
@@ -111,13 +112,11 @@ export default function Home() {
             </div>
           </div>
         </section>
+        
+        {/* ---------- Selected Work ---------- */}
+        <SelectedWork />
 
-        <section
-          id="testimonials"
-          className="w-full py-12 px-4 sm:px-6 md:p-12 bg-gray-100"
-        >
           <Testimonials />
-        </section>
         {/* ---------- Contact CTA ---------- */}
         <section
           aria-labelledby="cta-heading"
