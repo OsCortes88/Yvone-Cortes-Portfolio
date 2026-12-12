@@ -23,16 +23,6 @@ export default function GenreFilter({
 }) {
   const scrollerRef = useRef(null);
   const [maxWidth, setMaxWidth] = useState(); // undefined = no limit
-  const [edges, setEdges] = useState({ start: false, end: false }); // more to scroll that way?
-
-  // Fade an edge only when there's more to scroll that way.
-  const updateEdges = () => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    const start = el.scrollLeft > 1;
-    const end = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
-    setEdges((prev) => (prev.start === start && prev.end === end ? prev : { start, end }));
-  };
 
   // Buttons have different widths, so "4 buttons wide" has to be measured:
   // the right edge of the 4th button (plus the row's padding) = the max width.
@@ -50,7 +40,6 @@ export default function GenreFilter({
         const padRight = parseFloat(getComputedStyle(el).paddingRight) || 0;
         setMaxWidth(last.offsetLeft + last.offsetWidth + padRight);
       }
-      updateEdges();
     };
 
     measure();
@@ -87,7 +76,6 @@ export default function GenreFilter({
         ref={scrollerRef}
         role="group"
         aria-label={label}
-        onScroll={updateEdges}
         // min(): never wider than the screen, even if 4 buttons are.
         style={{ maxWidth: maxWidth ? `min(${maxWidth}px, 100%)` : undefined }}
         // p-1: room for the focus outline, which overflow would otherwise clip.
