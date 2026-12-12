@@ -17,6 +17,18 @@
   --color-ink-muted: #555270;
   --color-paper: #f8f7fd;
   --color-line: #e1dfef;
+
+  /* <Marquee>: the track holds two identical halves, so moving it -50% = one
+     half. 30s is a fallback: Marquee sets the real duration inline from its speed. */
+  --animate-marquee: marquee 30s linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 /* In @layer base so Tailwind utilities (text-5xl, etc.) can override these */
 @layer base {
@@ -46,7 +58,7 @@
   }
 
   p {
-    font-family: "Trocchi", serif;
+    font-family: "Inter", system-ui, sans-serif;
     font-weight: 400;
     font-style: normal;
   }
