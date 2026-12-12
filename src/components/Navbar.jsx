@@ -6,8 +6,7 @@ const links = [
   { to: "/projects", label: "Projects" },
   // { to: "/about", label: "About" },
 ];
-// Re-enable with the "Get in touch" button below once the Contact page exists
-// const contact = { to: "/contact", label: "Get in touch" };
+const contact = { to: "/contact", label: "Get in touch" };
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
@@ -46,9 +45,9 @@ export default function Navbar() {
       focusRing,
     ].join(" ");
 
-  // const contactStyles =
-  //   `inline-flex items-center justify-center rounded-full bg-brand px-5 py-2.5 ` +
-  //   `font-semibold text-white transition-colors hover:bg-brand-hover ${focusRing}`;
+  const contactStyles =
+    `inline-flex items-center justify-center rounded-full bg-brand px-5 py-2.5 ` +
+    `font-semibold text-white transition-colors hover:bg-brand-hover ${focusRing}`;
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-line bg-paper/95 backdrop-blur-sm text-ink">
@@ -75,9 +74,9 @@ export default function Navbar() {
               {label}
             </NavLink>
           ))}
-          {/* <NavLink to={contact.to} className={contactStyles}>
+          <NavLink to={contact.to} className={contactStyles}>
             {contact.label}
-          </NavLink> */}
+          </NavLink>
         </div>
 
         {/* Mobile hamburger */}
@@ -122,9 +121,9 @@ export default function Navbar() {
                 {label}
               </NavLink>
             ))}
-            {/* <NavLink to={contact.to} className={`${contactStyles} mt-3 w-full`}>
+            <NavLink to={contact.to} className={`${contactStyles} mt-3 w-full`}>
               {contact.label}
-            </NavLink> */}
+            </NavLink>
           </div>
         </div>
       </div>

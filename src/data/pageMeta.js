@@ -25,15 +25,26 @@ export const pageMeta = {
     title: "About",
     path: "/about",
     // TODO: replace with the real description once this page has content
+    description: "Sample description for the About page of Yvone Cortes's portfolio.",
+  },
+  resume: {
+    title: "Resume",
+    path: "/resume",
     description:
-      "Sample description for the About page of Yvone Cortes's portfolio.",
+      "Resume of Yvone Cortes, video editor, mentor and content creator. View it online or download the PDF.",
+  },
+  contact: {
+    title: "Contact",
+    path: "/contact",
+    // TODO: update once the contact form is in
+    description:
+      "Get in touch with Yvone Cortes about video editing roles, freelance projects and collaborations.",
   },
   filmography: {
     title: "Filmography",
     path: "/filmography",
     // TODO: replace with the real description once this page has content
-    description:
-      "Sample description for the Filmography page of Yvone Cortes's portfolio.",
+    description: "Sample description for the Filmography page of Yvone Cortes's portfolio.",
   },
 };
 
