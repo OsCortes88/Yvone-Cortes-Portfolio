@@ -118,6 +118,27 @@ export default function Home() {
         >
           <Testimonials />
         </section>
+        {/* ---------- Contact CTA ---------- */}
+        <section
+          aria-labelledby="cta-heading"
+          className="bg-brand px-5 py-16 text-white md:px-10 md:py-20"
+        >
+          <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
+            <h2 id="cta-heading" className="text-5xl leading-tight md:text-6xl">
+              Have a story to tell?
+            </h2>
+            <p className="font-sans text-lg leading-relaxed text-white/90">
+              Hiring for an editing role or need a video for your organization?
+              Let&apos;s talk.
+            </p>
+            <Link
+              to="/contact"
+              className="inline-flex min-h-12 items-center rounded-full bg-white px-7 font-sans font-bold text-brand-hover transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Get in touch
+            </Link>
+          </div>
+        </section>
       </main>
       <Footer />
     </>

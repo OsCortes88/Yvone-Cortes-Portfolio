@@ -1,40 +1,53 @@
 import { Quote } from "lucide-react";
+import { toParagraphs } from "../utils/projectHelpers";
 
-export default function TestimonialCard({
-  endorserName,
-  endorserProfilePic,
-  endorserPosition,
-  review,
-}) {
+/**
+ * One slide of the testimonial carousel. The review always shows in full,
+ * split into paragraphs on blank lines.
+ *
+ * @param {{ name: string, profilePic: string, position: string, review: string }} props.endorser
+ * @param {boolean} props.isActive  Front card. Background cards are hidden
+ *                                  from screen readers and Tab (inert).
+ * @param {number}  props.index     0-based position, for "2 of 3"
+ * @param {number}  props.total
+ */
+export default function TestimonialCard({ endorser, isActive, index, total }) {
   return (
-    <div className="w-full grid grid-cols-1 lg:grid-cols-[auto_1fr] shadow-md p-6 sm:p-8 lg:p-10 gap-6 lg:gap-12 items-center rounded-2xl">
-      <div className="flex items-center justify-center">
+    <figure
+      role="group"
+      aria-roledescription="slide"
+      aria-label={`${index + 1} of ${total}`}
+      aria-hidden={!isActive}
+      inert={!isActive}
+      className={`m-0 flex h-full flex-col gap-5 rounded-2xl bg-white p-5 sm:p-8 md:p-10 ${
+        isActive ? "shadow-xl" : ""
+      }`}
+    >
+      <figcaption className="flex items-center gap-4">
         <img
-          className="object-cover w-40 lg:w-48 rounded-2xl"
-          src={endorserProfilePic}
-          alt={endorserName}
+          src={endorser.profilePic}
+          alt="" // the name is right next to it
+          width={96}
+          height={96}
+          loading="lazy"
+          className="h-16 w-16 shrink-0 rounded-xl object-cover md:h-24 md:w-24"
         />
-      </div>
-      <div className="flex flex-col gap-5">
-        <div className="flex flex-col items-center lg:items-start text-center lg:text-left gap-1">
-          <h3 className="shadow-into-light text-5xl">{endorserName}</h3>
-          <p className="shadow-into-light text-2xl text-gray-600">
-            {endorserPosition}
+        <div className="min-w-0">
+          <p className="shadow-into-light text-3xl leading-tight md:text-4xl">{endorser.name}</p>
+          <p className="font-sans text-sm font-semibold text-brand md:text-base">
+            {endorser.position}
           </p>
         </div>
-        <div className="flex flex-col p-2 rounded-2xl bg-gray-200">
-          <Quote fill="black" stroke="1" className="rotate-180 w-5 h-5" />
-          <div className="flex flex-col gap-3 py-2 px-4 sm:px-8 lg:px-10">
-            {review
-              .split("\n")
-              .filter((paragraph) => paragraph.trim() !== "")
-              .map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
-          </div>
-          <Quote fill="black" stroke="1" className="ml-auto w-5 h-5" />
-        </div>
-      </div>
-    </div>
+      </figcaption>
+
+      <blockquote className="m-0 flex flex-col gap-3 rounded-xl bg-[#f3f3f8] p-5 md:p-7">
+        <Quote aria-hidden="true" className="h-6 w-6 rotate-180 fill-peach text-peach" />
+        {toParagraphs(endorser.review).map((para, k) => (
+          <p key={k} className="leading-relaxed">
+            {para}
+          </p>
+        ))}
+      </blockquote>
+    </figure>
   );
 }
