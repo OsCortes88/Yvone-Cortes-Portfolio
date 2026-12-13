@@ -37,6 +37,9 @@ export default function TestimonialCard({ endorser, isActive, index, total }) {
           <p className="font-sans text-sm font-semibold text-brand md:text-base">
             {endorser.position}
           </p>
+          <p className="font-sans text-sm font-semibold text-peach-ink/70 md:text-base">
+            @ {endorser.company}
+          </p>
         </div>
       </figcaption>
 
