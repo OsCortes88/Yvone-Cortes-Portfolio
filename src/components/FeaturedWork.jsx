@@ -23,7 +23,7 @@ const filters = [{ id: ALL, label: "All" }, ...genresWithWork];
  * "All" = the featured projects (same ranking as the Projects page).
  * A genre = its 3 most recent projects.
  */
-export default function SelectedWork() {
+export default function FeatureddWork() {
   const [active, setActive] = useState(ALL);
 
   const shown =
@@ -42,7 +42,7 @@ export default function SelectedWork() {
       <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
         <div>
           <h2 id="selected-work-heading" className="text-5xl md:text-6xl">
-            Selected Work
+            Featured Work
           </h2>
           <p className="mt-2 font-sans text-ink-muted">
             {active === ALL

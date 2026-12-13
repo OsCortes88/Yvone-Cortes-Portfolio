@@ -5,7 +5,7 @@ import PageMeta from "../components/PageMeta";
 import Marquee from "../components/Marquee";
 import Testimonials from "../components/Testimonials";
 import VideoPlayer from "../components/VideoPlayer";
-import SelectedWork from "../components/SelectedWork";
+import FeaturedWork from "../components/FeaturedWork";
 import { pageMeta } from "../data/pageMeta";
 import { SITE_NAME, SITE_URL, socials } from "../data/site";
 import {
@@ -23,7 +23,7 @@ import YvoneCortesProfilePic from "../assets/profilePics//yvone-cortes-pic.png";
 // (the brand-purple ring wouldn't show against the purple overlay).
 const heroFocus =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
-  const heroPrimaryBtn = `inline-flex min-h-12 items-center gap-2 rounded-full border border-white/80 px-6 font-sans font-semibold text-white transition-colors hover:bg-white/15 ${heroFocus}`;
+const heroPrimaryBtn = `inline-flex min-h-12 items-center gap-2 rounded-full border border-white/80 px-6 font-sans font-semibold text-white transition-colors hover:bg-white/15 ${heroFocus}`;
 const heroSecondaryBtn = `inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 font-sans font-semibold text-brand-hover transition-colors hover:bg-paper ${heroFocus}`;
 
 // Structured data: tells Google this site is about a person and links her
@@ -46,8 +46,8 @@ export default function Home() {
 
       <main className="bg-paper text-ink">
         {/* ---------- Hero: name + reel above the fold ---------- */}
-        {/* Phone: name → reel → pitch + buttons (stacked, like the mock).
-            lg+: name and pitch on the left, reel spanning both rows on the right.
+        {/* Phone: name → reel → slogan + buttons (stacked, like the mock).
+            lg+: name and slogan on the left, reel spanning both rows on the right.
             The DOM is already in phone order, so screen readers and Tab follow it. */}
         {/* Banner behind the hero, with the same purple overlay as the Projects
             page so white text stays readable over the light parts of the image. */}
@@ -62,11 +62,11 @@ export default function Home() {
             <div className="flex flex-col gap-3 lg:self-end">
               <h1
                 id="hero-heading"
-                className="m-0 text-6xl leading-none md:text-7xl lg:text-8xl"
+                className="m-0 text-center text-6xl leading-none md:text-left md:text-7xl lg:text-8xl"
               >
                 Yvone Cortes
               </h1>
-              <p className="font-sans text-lg font-semibold text-white md:text-xl">
+              <p className="text-center font-display text-2xl font-semibold text-white md:text-left md:text-2xl">
                 {hero.roles}
               </p>
             </div>
@@ -77,7 +77,7 @@ export default function Home() {
 
             <div className="flex flex-col gap-6 lg:self-start">
               <p className="max-w-xl font-sans text-lg leading-relaxed text-white/90">
-                {hero.pitch}
+                {hero.slogan}
               </p>
 
               {/* Phone: full-width stacked buttons (easy thumb targets). sm+: side by side. */}
@@ -107,7 +107,7 @@ export default function Home() {
           </div>
         </section>
 
-{/* ---------- Hello ---------- */}
+        {/* ---------- Hello ---------- */}
         <section
           aria-labelledby="hello-heading"
           className="w-full bg-gray-100 px-5 py-14 md:px-10 md:py-20"
@@ -123,10 +123,7 @@ export default function Home() {
             />
 
             <div className="flex flex-col gap-4">
-              <h2
-                id="hello-heading"
-                className="text-center text-5xl"
-              >
+              <h2 id="hello-heading" className="text-center text-5xl">
                 Welcome to YC Visuals!
               </h2>
               <p>
@@ -152,7 +149,7 @@ export default function Home() {
               <p>Follow me to see my journey!</p>
               <Link
                 to="/about"
-                className={`hidden group self-center rounded-full lg:self-start ${focusRing}`}
+                className={`hidden group self-center rounded-full ${focusRing}`}
               >
                 <span className={`${pillFillFromLeft} px-6 text-base`}>
                   Read my full story<span aria-hidden="true">&nbsp;→</span>
@@ -200,10 +197,8 @@ export default function Home() {
           </div>
         </section>
 
-        
-
-        {/* ---------- Selected Work ---------- */}
-        <SelectedWork />
+        {/* ---------- Featured Work ---------- */}
+        <FeaturedWork />
 
         {/* ---------- What I Do ---------- */}
         <section
@@ -239,7 +234,7 @@ export default function Home() {
             {/* Toolkit: tools grouped by category (data in src/data/home.js) */}
             <div className="mt-14">
               <h3 className="mb-6 text-center font-sans text-xl font-bold">
-                Toolkit
+                My Toolkit
               </h3>
               {/* 2x2 on tablet and up, cards styled like the What I Do cards */}
               <ul className="mx-auto grid max-w-4xl gap-5 sm:grid-cols-2">

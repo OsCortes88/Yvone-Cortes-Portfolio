@@ -15,7 +15,6 @@ import {
 } from "lucide-react";
 
 // Content for the home page. Plain data (no JSX) so it's easy to edit.
-// TODO: confirm the copy marked below with Yvone.
 
 /** Showreel: the hero player and the "Watch reel" button both use this. */
 export const reel = {
@@ -29,9 +28,8 @@ export const youtubeWatchUrl = (id) => `https://www.youtube.com/watch?v=${id}`;
 
 export const hero = {
   roles: "Video Editor · Content Creator · Digital Marketer",
-  // TODO: confirm wording with Yvone
-  pitch:
-    "I edit short films, brand videos and social content that help people and organizations tell their story.",
+  slogan:
+    "Building community, one frame at a time",
 };
 
 /**
@@ -87,7 +85,6 @@ export const services = [
 /**
  * "Toolkit" under What I Do. A tool can be in more than one category.
  * `icon` = any lucide-react icon (lucide.dev/icons).
- * TODO: confirm with Yvone (Resolve for color? still using Paint 3D?)
  * @type {{ category: string, icon: import("lucide-react").LucideIcon, tools: string[] }[]}
  */
 export const toolkit = [
