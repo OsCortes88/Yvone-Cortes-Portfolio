@@ -58,6 +58,16 @@ export const getFeaturedProjects = (projects) =>
     .filter((p) => p.featured)
     .sort((a, b) => featuredRank(a) - featuredRank(b) || 0);
 
+/**
+ * Newest first by `year` (projects without a year go last), optionally one
+ * genre only. toSorted() returns a copy, so the original list keeps its order.
+ */
+export const getRecentProjects = (projects, { genre, limit = 3 } = {}) =>
+  projects
+    .filter((p) => !genre || p.genre === genre)
+    .toSorted((a, b) => (b.year ?? 0) - (a.year ?? 0))
+    .slice(0, limit);
+
 // Pill with a hover fill, like the cards' "Learn more" button. Put it on a <span>
 // inside a link that has the `group` class: group-hover can only react to a
 // parent, never the element itself. Keyboard focus triggers the fill too.

@@ -6,9 +6,11 @@ import { projectMeta, projectPath } from "../../utils/projectHelpers";
  * Card inside a genre dropdown.
  * Phone: thumbnail left, text right. md+: thumbnail on top.
  * "Learn more" is stretched over the card so the whole card is clickable.
+ * headingLevel: 4 inside a genre dropdown (under its h3), 3 under a page h2.
  */
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, headingLevel = 4 }) {
   const meta = projectMeta(project);
+  const Heading = `h${headingLevel}`;
 
   return (
     <article className="group relative flex h-full gap-3 rounded-xl border border-line bg-white p-2.5 transition-shadow hover:shadow-md has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-brand md:flex-col md:gap-0 md:overflow-hidden md:p-0">
@@ -24,9 +26,9 @@ export default function ProjectCard({ project }) {
         {meta && (
           <p className="font-mono text-[11px] text-ink-muted md:text-xs">{meta}</p>
         )}
-        <h4 className="font-sans text-sm font-semibold leading-snug text-ink md:text-lg">
+        <Heading className="font-sans text-sm font-semibold leading-snug text-ink md:text-lg">
           {project.title}
-        </h4>
+        </Heading>
         {project.blurb && (
           <p className="hidden flex-1 font-sans text-sm leading-normal text-ink-muted md:block">
             {project.blurb}
