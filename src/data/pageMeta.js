@@ -23,7 +23,8 @@ export const pageMeta = {
   about: {
     title: "About",
     path: "/about",
-    description: "Learn about Yvone Cortes's journey.",
+    description:
+      "Yvone Cortes is a first-gen video editor at DigitalNEST. Her story, editing toolkit and filmography of short films, documentaries and event videos.",
   },
   resume: {
     title: "Resume",
@@ -36,12 +37,6 @@ export const pageMeta = {
     path: "/contact",
     description:
       "Get in touch with Yvone Cortes about video editing roles, freelance projects and collaborations.",
-  },
-  filmography: {
-    title: "Filmography",
-    path: "/filmography",
-    // TODO: replace with the real description once this page has content
-    description: "Sample description for the Filmography page of Yvone Cortes's portfolio.",
   },
 };
 
