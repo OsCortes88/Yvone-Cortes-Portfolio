@@ -131,7 +131,7 @@ export default function Home() {
               </p>
               <Link
                 to="/about"
-                className={`hidden group self-center rounded-full ${focusRing}`}
+                className={`group self-center rounded-full ${focusRing}`}
               >
                 <span className={`${pillFillFromLeft} px-6 text-base`}>
                   Read my full story<span aria-hidden="true">&nbsp;→</span>
