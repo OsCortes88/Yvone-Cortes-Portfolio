@@ -76,7 +76,7 @@ export default function Home() {
             </div>
 
             <div className="flex flex-col gap-6 lg:self-start">
-              <p className="max-w-xl font-sans text-lg leading-relaxed text-white/90">
+              <p className="text-center max-w-xl font-sans text-lg leading-relaxed text-white/90 md:text-left">
                 {hero.slogan}
               </p>
 
@@ -126,27 +126,9 @@ export default function Home() {
               <h2 id="hello-heading" className="text-center text-5xl">
                 Welcome to YC Visuals!
               </h2>
-              <p>
-                I am Yvone Cortes, a first-gen video editor looking to create an
-                impact in my community, one edit at a time.
+              <p className="text-center">
+                First-gen video editor looking to create an impact in my community, one edit at a time. See what I’ve been building.
               </p>
-              <p>
-                My interest in film started when I watched for the first time
-                the behind the scenes of Titanic. Watching people put together a
-                world with so much detailed pushed me to also do the same.
-              </p>
-              <p>
-                In high school I participated in my school&apos;s YouTube
-                channel and created many short comedy films, showcasing in local
-                film festivals.
-              </p>
-              <p>
-                Today, I work at DigitalNEST under the BizzNEST branch,
-                continuing my passion in creating a world for people to see
-                while also adding an extra element; making an impact in my
-                community.
-              </p>
-              <p>Follow me to see my journey!</p>
               <Link
                 to="/about"
                 className={`hidden group self-center rounded-full ${focusRing}`}
