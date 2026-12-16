@@ -3,6 +3,7 @@ import { ExternalLink, FileText } from "lucide-react";
 import Footer from "../components/Footer";
 import PageMeta from "../components/PageMeta";
 import Marquee from "../components/Marquee";
+import Reveal from "../components/Reveal";
 import Testimonials from "../components/Testimonials";
 import VideoPlayer from "../components/VideoPlayer";
 import FeaturedWork from "../components/FeaturedWork";
@@ -113,31 +114,36 @@ export default function Home() {
           className="w-full bg-gray-100 px-5 py-14 md:px-10 md:py-20"
         >
           <div className="mx-auto grid w-full max-w-5xl items-center gap-8 lg:grid-cols-[auto_1fr] lg:gap-12">
-            <img
-              className="mx-auto h-48 w-48 rounded-full object-cover md:h-64 md:w-64"
-              src={YvoneCortesProfilePic}
-              alt="Portrait of Yvone Cortes"
-              width={256}
-              height={256}
-              loading="lazy"
-            />
+            <Reveal>
+              <img
+                className="mx-auto h-48 w-48 rounded-full object-cover md:h-64 md:w-64"
+                src={YvoneCortesProfilePic}
+                alt="Portrait of Yvone Cortes"
+                width={256}
+                height={256}
+                loading="lazy"
+              />
+            </Reveal>
 
-            <div className="flex flex-col gap-4">
-              <h2 id="hello-heading" className="text-center text-5xl">
-                Welcome to YC Visuals!
-              </h2>
-              <p className="text-center">
-                First-gen video editor looking to create an impact in my community, one edit at a time. See what I’ve been building.
-              </p>
-              <Link
-                to="/about"
-                className={`group self-center rounded-full ${focusRing}`}
-              >
-                <span className={`${pillFillFromLeft} px-6 text-base`}>
-                  Read my full story<span aria-hidden="true">&nbsp;→</span>
-                </span>
-              </Link>
-            </div>
+            <Reveal>
+              <div className="flex flex-col gap-4">
+                <h2 id="hello-heading" className="text-center text-5xl">
+                  Welcome to YC Visuals!
+                </h2>
+                <p className="text-center">
+                  First-gen video editor looking to create an impact in my
+                  community, one edit at a time. See what I’ve been building.
+                </p>
+                <Link
+                  to="/about"
+                  className={`group self-center rounded-full ${focusRing}`}
+                >
+                  <span className={`${pillFillFromLeft} px-6 text-base`}>
+                    Read my full story<span aria-hidden="true">&nbsp;→</span>
+                  </span>
+                </Link>
+              </div>
+            </Reveal>
           </div>
         </section>
 
@@ -188,15 +194,19 @@ export default function Home() {
           className="border-y border-line bg-white px-5 py-14 md:px-10 md:py-20"
         >
           <div className="mx-auto max-w-300">
-            <h2
-              id="services-heading"
-              className="mb-10 text-center text-5xl md:text-6xl"
-            >
-              What I Do
-            </h2>
+            <Reveal>
+              <h2
+                id="services-heading"
+                className="mb-10 text-center text-5xl md:text-6xl"
+              >
+                What I Do
+              </h2>
+            </Reveal>
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {services.map(({ title, body, icon: Icon }) => (
-                <li
+              {services.map(({ title, body, icon: Icon }, i) => (
+                <Reveal
+                  as="li"
+                  delay={(i % 4) * 100}
                   key={title}
                   className="flex flex-col gap-3 rounded-2xl bg-paper p-6"
                 >
@@ -210,18 +220,22 @@ export default function Home() {
                   <p className="font-sans text-[15px] leading-relaxed text-ink-muted">
                     {body}
                   </p>
-                </li>
+                </Reveal>
               ))}
             </ul>
             {/* Toolkit: tools grouped by category (data in src/data/home.js) */}
             <div className="mt-14">
-              <h3 className="mb-6 text-center font-sans text-xl font-bold">
-                My Toolkit
-              </h3>
+              <Reveal>
+                <h3 className="mb-6 text-center font-sans text-xl font-bold">
+                  My Toolkit
+                </h3>
+              </Reveal>
               {/* 2x2 on tablet and up, cards styled like the What I Do cards */}
               <ul className="mx-auto grid max-w-4xl gap-5 sm:grid-cols-2">
-                {toolkit.map(({ category, icon: Icon, tools }) => (
-                  <li
+                {toolkit.map(({ category, icon: Icon, tools }, i) => (
+                  <Reveal
+                    as="li"
+                    delay={(i % 4) * 100}
                     key={category}
                     className="flex flex-col gap-4 rounded-2xl bg-paper p-6"
                   >
@@ -245,7 +259,7 @@ export default function Home() {
                         </li>
                       ))}
                     </ul>
-                  </li>
+                  </Reveal>
                 ))}
               </ul>
             </div>
@@ -260,21 +274,26 @@ export default function Home() {
           aria-labelledby="cta-heading"
           className="bg-brand px-5 py-16 text-white md:px-10 md:py-20"
         >
-          <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
-            <h2 id="cta-heading" className="text-5xl leading-tight md:text-6xl">
-              Have a story to tell?
-            </h2>
-            <p className="font-sans text-lg leading-relaxed text-white/90">
-              Hiring for an editing role or need a video for your organization?
-              Let&apos;s talk.
-            </p>
-            <Link
-              to="/contact"
-              className="inline-flex min-h-12 items-center rounded-full bg-white px-7 font-sans font-bold text-brand-hover transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              Get in touch
-            </Link>
-          </div>
+          <Reveal>
+            <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
+              <h2
+                id="cta-heading"
+                className="text-5xl leading-tight md:text-6xl"
+              >
+                Have a story to tell?
+              </h2>
+              <p className="font-sans text-lg leading-relaxed text-white/90">
+                Hiring for an editing role or need a video for your
+                organization? Let&apos;s talk.
+              </p>
+              <Link
+                to="/contact"
+                className="inline-flex min-h-12 items-center rounded-full bg-white px-7 font-sans font-bold text-brand-hover transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Get in touch
+              </Link>
+            </div>
+          </Reveal>
         </section>
       </main>
       <Footer />

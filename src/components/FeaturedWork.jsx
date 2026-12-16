@@ -9,6 +9,7 @@ import {
   getRecentProjects,
   pillFillFromLeft,
 } from "../utils/projectHelpers";
+import Reveal from "./Reveal";
 
 const LIMIT = 3;
 const ALL = "all";
@@ -16,7 +17,9 @@ const ALL = "all";
 // Static data: work these out once, not on every render.
 const featured = getFeaturedProjects(projects).slice(0, LIMIT);
 // Only offer genres that have projects, so no filter ever shows an empty grid.
-const genresWithWork = genres.filter((g) => projects.some((p) => p.genre === g.id));
+const genresWithWork = genres.filter((g) =>
+  projects.some((p) => p.genre === g.id),
+);
 const filters = [{ id: ALL, label: "All" }, ...genresWithWork];
 
 /**
@@ -27,7 +30,9 @@ export default function FeatureddWork() {
   const [active, setActive] = useState(ALL);
 
   const shown =
-    active === ALL ? featured : getRecentProjects(projects, { genre: active, limit: LIMIT });
+    active === ALL
+      ? featured
+      : getRecentProjects(projects, { genre: active, limit: LIMIT });
   const activeLabel = filters.find((f) => f.id === active)?.label;
 
   // With a genre picked, open the Projects page with that genre's dropdown open
@@ -41,14 +46,18 @@ export default function FeatureddWork() {
     >
       <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
         <div>
-          <h2 id="selected-work-heading" className="text-5xl md:text-6xl">
-            Featured Work
-          </h2>
-          <p className="mt-2 font-sans text-ink-muted">
-            {active === ALL
-              ? "A few projects that show my range."
-              : `My latest ${activeLabel.toLowerCase()}.`}
-          </p>
+          <Reveal>
+            <h2 id="selected-work-heading" className="text-5xl md:text-6xl">
+              Featured Work
+            </h2>
+          </Reveal>
+          <Reveal>
+            <p className="mt-2 font-sans text-ink-muted">
+              {active === ALL
+                ? "A few projects that show my range."
+                : `My latest ${activeLabel.toLowerCase()}.`}
+            </p>
+          </Reveal>
         </div>
 
         <GenreFilter options={filters} value={active} onChange={setActive} />
@@ -58,12 +67,14 @@ export default function FeatureddWork() {
       <ProjectGrid projects={shown} headingLevel={3} live />
 
       <div className="mt-10 flex justify-center">
-        <Link to={seeAllPath} className={`group rounded-full ${focusRing}`}>
-          <span className={`${pillFillFromLeft} px-6 text-base`}>
-            {active === ALL ? "See all projects" : `See all ${activeLabel}`}
-            <span aria-hidden="true">&nbsp;→</span>
-          </span>
-        </Link>
+        <Reveal>
+          <Link to={seeAllPath} className={`group rounded-full ${focusRing}`}>
+            <span className={`${pillFillFromLeft} px-6 text-base`}>
+              {active === ALL ? "See all projects" : `See all ${activeLabel}`}
+              <span aria-hidden="true">&nbsp;→</span>
+            </span>
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

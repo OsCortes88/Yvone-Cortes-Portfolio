@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import TestimonialCard from "./TestimonialCard";
 import { endorsers } from "../data/testimonials";
 import { focusRing } from "../utils/projectHelpers";
+import Reveal from "./Reveal";
 
 const SWIPE_PX = 50;
 
@@ -42,45 +43,57 @@ export default function Testimonials() {
       aria-labelledby="testimonials-heading"
       className="w-full bg-[#eeeefa] px-5 py-14 md:px-10 md:py-20"
     >
-      <h2 id="testimonials-heading" className="mb-10 text-center text-5xl md:text-6xl">
-        Testimonials
-      </h2>
+      <Reveal>
+        <h2
+          id="testimonials-heading"
+          className="mb-10 text-center text-5xl md:text-6xl"
+        >
+          Testimonials
+        </h2>
+      </Reveal>
 
-      <div
-        role="region"
-        aria-roledescription="carousel"
-        aria-label="Testimonials"
-        onPointerDown={onPointerDown}
-        onPointerUp={onPointerUp}
-        onPointerCancel={() => (startX.current = null)}
-        // pan-y: vertical scrolling still works, sideways drags are ours
-        className="grid touch-pan-y overflow-x-clip [--shift:150px] sm:[--shift:220px] md:[--shift:340px] lg:[--shift:430px]"
-      >
-        {endorsers.map((e, i) => {
-          const d = offsetOf(i);
-          const isActive = d === 0;
-          const isNeighbor = Math.abs(d) === 1;
+      <Reveal>
+        <div
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Testimonials"
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerUp}
+          onPointerCancel={() => (startX.current = null)}
+          // pan-y: vertical scrolling still works, sideways drags are ours
+          className="grid touch-pan-y overflow-x-clip [--shift:150px] sm:[--shift:220px] md:[--shift:340px] lg:[--shift:430px]"
+        >
+          {endorsers.map((e, i) => {
+            const d = offsetOf(i);
+            const isActive = d === 0;
+            const isNeighbor = Math.abs(d) === 1;
 
-          return (
-            // Side cards: a click brings them forward. Mouse/touch shortcut only;
-            // keyboard users have the arrows and dots below.
-            <div
-              key={e.name}
-              onClick={isActive ? undefined : () => go(i)}
-              style={{
-                transform: `translateX(calc(${d} * var(--shift))) scale(${isActive ? 1 : 0.82})`,
-              }}
-              className={`col-start-1 row-start-1 mx-auto w-[85%] max-w-190 origin-top transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none ${
-                isActive
-                  ? "z-10 opacity-100"
-                  : `z-0 cursor-pointer ${isNeighbor ? "opacity-45" : "pointer-events-none opacity-0"}`
-              }`}
-            >
-              <TestimonialCard endorser={e} isActive={isActive} index={i} total={n} />
-            </div>
-          );
-        })}
-      </div>
+            return (
+              // Side cards: a click brings them forward. Mouse/touch shortcut only;
+              // keyboard users have the arrows and dots below.
+              <div
+                key={e.name}
+                onClick={isActive ? undefined : () => go(i)}
+                style={{
+                  transform: `translateX(calc(${d} * var(--shift))) scale(${isActive ? 1 : 0.82})`,
+                }}
+                className={`col-start-1 row-start-1 mx-auto w-[85%] max-w-190 origin-top transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none ${
+                  isActive
+                    ? "z-10 opacity-100"
+                    : `z-0 cursor-pointer ${isNeighbor ? "opacity-45" : "pointer-events-none opacity-0"}`
+                }`}
+              >
+                <TestimonialCard
+                  endorser={e}
+                  isActive={isActive}
+                  index={i}
+                  total={n}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </Reveal>
 
       {n > 1 && (
         <div className="mt-8 flex items-center justify-center gap-3">
@@ -107,7 +120,9 @@ export default function Testimonials() {
                   <span
                     aria-hidden="true"
                     className={`block h-3 rounded-full transition-all ${
-                      i === active ? "w-7 bg-brand" : "w-3 bg-[#b9baeb] group-hover:bg-periwinkle"
+                      i === active
+                        ? "w-7 bg-brand"
+                        : "w-3 bg-[#b9baeb] group-hover:bg-periwinkle"
                     }`}
                   />
                 </button>
