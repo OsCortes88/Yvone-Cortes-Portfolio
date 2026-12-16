@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { focusRing } from "../../utils/projectHelpers";
+import Reveal from "../Reveal";
 
 /**
  * Row of toggle buttons for picking one genre.
@@ -58,7 +59,9 @@ export default function GenreFilter({
     if (!active) return;
     const left = active.offsetLeft - 4;
     const right = active.offsetLeft + active.offsetWidth + 4;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     const behavior = reduceMotion ? "auto" : "smooth";
     if (left < el.scrollLeft) el.scrollTo({ left, behavior });
     else if (right > el.scrollLeft + el.clientWidth)
@@ -85,19 +88,21 @@ export default function GenreFilter({
         {options.map((option) => {
           const isActive = option.id === value;
           return (
-            <button
-              key={option.id}
-              type="button"
-              aria-pressed={isActive}
-              onClick={() => onChange(option.id)}
-              className={`min-h-11 shrink-0 snap-start cursor-pointer rounded-full border px-4 font-sans text-sm font-semibold whitespace-nowrap transition-colors ${focusRing} ${
-                isActive
-                  ? "border-ink bg-brand text-paper"
-                  : "border-line bg-white text-ink-muted hover:border-ink-muted hover:text-ink"
-              }`}
-            >
-              {option.label}
-            </button>
+            <Reveal>
+              <button
+                key={option.id}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => onChange(option.id)}
+                className={`min-h-11 shrink-0 snap-start cursor-pointer rounded-full border px-4 font-sans text-sm font-semibold whitespace-nowrap transition-colors ${focusRing} ${
+                  isActive
+                    ? "border-ink bg-brand text-paper"
+                    : "border-line bg-white text-ink-muted hover:border-ink-muted hover:text-ink"
+                }`}
+              >
+                {option.label}
+              </button>
+            </Reveal>
           );
         })}
       </div>

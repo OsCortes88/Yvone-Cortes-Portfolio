@@ -5,6 +5,7 @@ import FeaturedProjects from "../components/projects/FeaturedProjects";
 import GenreAccordion from "../components/projects/GenreAccordion";
 import { genres, projects } from "../data/projects";
 import { getFeaturedProjects, groupByGenre } from "../utils/projectHelpers";
+import Reveal from "../components/Reveal";
 
 // Data is static, so derive once at module level instead of every render.
 const featuredProjects = getFeaturedProjects(projects);
@@ -48,18 +49,19 @@ export default function Projects() {
           aria-labelledby="genres-heading"
           className="mx-auto max-w-300 px-5 pb-10 md:px-10 md:pb-20"
         >
-          <div className="mb-2 flex flex-wrap items-baseline justify-between gap-3">
-            <h2
-              id="genres-heading"
-              className="font-sans text-xl font-bold md:text-2xl"
-            >
-              Browse by genre
-            </h2>
-            <p className="hidden font-sans text-sm text-ink-muted md:block">
-              Select a genre to expand
-            </p>
-          </div>
-
+          <Reveal>
+            <div className="mb-2 flex flex-wrap items-baseline justify-between gap-3">
+              <h2
+                id="genres-heading"
+                className="font-sans text-xl font-bold md:text-2xl"
+              >
+                Browse by genre
+              </h2>
+              <p className="hidden font-sans text-sm text-ink-muted md:block">
+                Select a genre to expand
+              </p>
+            </div>
+          </Reveal>
           {genres.length > 0 ? (
             <GenreAccordion genres={genres} projectsByGenre={projectsByGenre} />
           ) : (

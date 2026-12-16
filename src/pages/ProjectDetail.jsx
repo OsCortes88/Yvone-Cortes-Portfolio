@@ -18,6 +18,7 @@ import {
   getProjectBySlug,
   projectPath,
 } from "../utils/projectHelpers";
+import Reveal from "../components/Reveal";
 
 // Static data, so build the lookup once at module level.
 const genreLabels = Object.fromEntries(genres.map((g) => [g.id, g.label]));
@@ -156,13 +157,13 @@ export default function ProjectDetail() {
         </section>
         <div className="mx-auto max-w-300 px-5 pt-8 pb-10 md:px-10 md:pt-14 md:pb-16">
           {youtubeId && (
-            <div className="aspect-video overflow-hidden rounded-xl border border-line bg-line md:rounded-2xl">
+            <Reveal className="aspect-video overflow-hidden rounded-xl border border-line bg-line md:rounded-2xl">
               <VideoPlayer
                 youtubeId={youtubeId}
                 title={title}
                 thumbnail={project.thumbnail}
               />
-            </div>
+            </Reveal>
           )}
 
           <MetaStrip project={project} genreLabel={genreLabel} />

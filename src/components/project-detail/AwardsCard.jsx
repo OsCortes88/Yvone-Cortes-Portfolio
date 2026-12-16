@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Trophy } from "lucide-react";
 import Modal from "./Modal";
 import { focusRing } from "../../utils/projectHelpers";
+import Reveal from "../Reveal";
 
 const PREVIEW_COUNT = 3;
 const labelClass = "font-mono text-xs font-semibold uppercase tracking-wider text-peach-ink md:text-[13px]";
@@ -32,6 +33,7 @@ export default function AwardsCard({ awards = [], nominations = 0, projectTitle 
   if (awards.length === 0 && nominations === 0) return null;
 
   return (
+    <Reveal>
     <section aria-labelledby="awards-heading" className="rounded-xl border border-line bg-white p-5 md:p-6">
       <h2 id="awards-heading" className="sr-only">Awards and nominations</h2>
 
@@ -80,5 +82,6 @@ export default function AwardsCard({ awards = [], nominations = 0, projectTitle 
         </>
       )}
     </section>
+    </Reveal>
   );
 }

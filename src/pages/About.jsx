@@ -3,6 +3,7 @@ import { Download } from "lucide-react";
 import Footer from "../components/Footer";
 import PageMeta from "../components/PageMeta";
 import { pageMeta } from "../data/pageMeta";
+import Reveal from "../components/Reveal";
 import { toolkit } from "../data/home";
 import { filmography } from "../data/filmography";
 import {
@@ -76,7 +77,7 @@ export default function About() {
               fetchPriority="high"
               className="aspect-4/5 w-full max-w-xs justify-self-center rounded-2xl border border-white/30 bg-[#e7e6f6] object-cover sm:max-w-sm lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:w-105 lg:self-center"
             />
-            
+
             <div className="flex min-w-0 flex-col gap-5 lg:col-start-2 lg:self-start">
               <p className="max-w-2xl text-lg leading-relaxed text-white/90">
                 My interest in film started when I watched for the first time
@@ -125,18 +126,23 @@ export default function About() {
           aria-labelledby="toolkit-heading"
           className="mx-auto max-w-300 scroll-mt-20 px-5 py-10 md:px-10"
         >
-          <h2 id="toolkit-heading" className="mb-6 text-center text-5xl">
-            Toolkit
-          </h2>
+          <Reveal>
+            <h2 id="toolkit-heading" className="mb-6 text-center text-5xl">
+              Toolkit
+            </h2>
+          </Reveal>
           {/* Phone: 1 column, tablet: 2. Desktop: one row with a column per
               category, however many there are (grid-flow-col + auto-cols-fr). */}
           <ul className="grid gap-5 sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
             {/* Same card as Home's toolkit, colors flipped: Home's cards are
                 paper on a white section, this section is paper, so the cards
                 are white and the tool tags are paper. */}
-            {toolkit.map(({ category, icon: Icon, tools }) => (
-              <li
+            {/* Each card fades in, 100ms after the one before it */}
+            {toolkit.map(({ category, icon: Icon, tools }, i) => (
+              <Reveal
+                as="li"
                 key={category}
+                delay={i * 100}
                 className="flex flex-col gap-4 rounded-2xl bg-white p-6"
               >
                 <h3 className="flex items-center gap-3 font-sans text-lg font-bold text-ink">
@@ -159,7 +165,7 @@ export default function About() {
                     </li>
                   ))}
                 </ul>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </section>
@@ -172,9 +178,11 @@ export default function About() {
           aria-labelledby="filmography-heading"
           className="mx-auto max-w-300 scroll-mt-20 px-5 py-10 md:px-10"
         >
-          <h2 id="filmography-heading" className="mb-8 text-center text-5xl">
-            Filmography
-          </h2>
+          <Reveal>
+            <h2 id="filmography-heading" className="mb-8 text-center text-5xl">
+              Filmography
+            </h2>
+          </Reveal>
 
           <FilmographyTimeline items={filmography} />
         </section>
