@@ -61,23 +61,18 @@ export const clients = [
  */
 export const services = [
   {
-    title: "Editing & Story",
-    body: "Shaping raw footage into a clear story with pacing, structure and emotion.",
+    title: "Story Crafting",
+    body: "I study and shape content that captures YOUR story. ",
     icon: Scissors,
   },
   {
-    title: "Social-first Video",
-    body: "Vertical cuts, captions and hooks built for Reels, TikTok and Shorts.",
-    icon: Smartphone,
-  },
-  {
     title: "Motion Graphics",
-    body: "Titles, lower thirds and animated text that match a brand.",
+    body: "Images and graphics don't just make your video petty, but they showcase your personality",
     icon: Sparkles,
   },
   {
     title: "Color & Sound",
-    body: "Color correction, grading and audio cleanup for a finished look.",
+    body: "Let's dive the audience into your world",
     icon: Palette,
   },
 ];
