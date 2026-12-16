@@ -1,3 +1,4 @@
+import Reveal from "../Reveal";
 import ExpandableList from "./ExpandableList";
 import TeamPreview from "./TeamPreview";
 
@@ -50,14 +51,15 @@ export default function MetaStrip({ project, genreLabel }) {
 
   return (
     <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line md:mt-6 lg:flex">
-      {cells.map(({ label, content, wide, grow }) => (
-        <div
+      {cells.map(({ label, content, wide, grow }, i) => (
+        <Reveal
+          delay={(i % cells.length) * 50}
           key={label}
           className={`flex min-w-0 flex-col gap-1.5 bg-white p-4 md:p-5 lg:basis-0 ${wide ? "col-span-2" : ""} ${grow ? "lg:grow-[1.6]" : "lg:grow"}`}
         >
           <dt className={labelClass}>{label}</dt>
           <dd className="flex min-w-0 flex-col gap-1.5">{content}</dd>
-        </div>
+        </Reveal>
       ))}
     </dl>
   );
