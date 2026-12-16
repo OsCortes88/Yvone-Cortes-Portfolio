@@ -9,8 +9,10 @@ export const SITE_NAME = "Yvone Cortes";
 
 /** Profile links. Used on the Contact page and in the home page's structured data. */
 export const socials = [
-  { label: "YouTube", href: "https://www.youtube.com/@YourCinematicVisuals" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/yvone-cortes/" },
+  { label: "YouTube", href: "https://www.youtube.com/@YourCinematicVisuals",     icon: "icons/youtube.svg",
+},
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/yvone-cortes/",     icon: "icons/linkedin.svg",
+ },
 ];
 
 /** Resume PDF in public/. Drop the file in as public/resume.pdf. */
