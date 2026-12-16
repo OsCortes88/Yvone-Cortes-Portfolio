@@ -50,7 +50,7 @@ export default function Navbar() {
     `font-semibold text-white transition-colors hover:bg-brand-hover ${focusRing}`;
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-line bg-paper/95 backdrop-blur-sm text-ink">
+    <nav className="sticky top-0 z-50 w-full border-b border-line bg-white backdrop-blur-sm text-ink">
       <div className="mx-auto max-w-300 px-5 md:px-10 py-3 flex items-center justify-between">
         {/* Logo + wordmark */}
         <NavLink
