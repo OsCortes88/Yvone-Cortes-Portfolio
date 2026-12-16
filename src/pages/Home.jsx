@@ -202,7 +202,7 @@ export default function Home() {
                 What I Do
               </h2>
             </Reveal>
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {services.map(({ title, body, icon: Icon }, i) => (
                 <Reveal
                   as="li"
@@ -284,7 +284,7 @@ export default function Home() {
               </h2>
               <p className="font-sans text-lg leading-relaxed text-white/90">
                 Hiring for an editing role or need a video for your
-                organization? Let&apos;s talk.
+                organization? Let&apos;s talk!
               </p>
               <Link
                 to="/contact"
