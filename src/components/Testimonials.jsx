@@ -40,8 +40,9 @@ export default function Testimonials() {
 
   return (
     <section
+      id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="w-full bg-[#eeeefa] px-5 py-14 md:px-10 md:py-20"
+      className="w-full scroll-mt-17 bg-[#eeeefa] px-5 py-14 md:px-10 md:py-20"
     >
       <Reveal>
         <h2
