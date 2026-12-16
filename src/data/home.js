@@ -10,7 +10,6 @@ import {
   Palette,
   PenTool,
   Scissors,
-  Smartphone,
   Sparkles,
 } from "lucide-react";
 
