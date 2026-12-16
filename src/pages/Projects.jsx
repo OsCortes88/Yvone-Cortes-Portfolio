@@ -46,8 +46,9 @@ export default function Projects() {
         />
 
         <section
+          id="genres"
           aria-labelledby="genres-heading"
-          className="mx-auto max-w-300 px-5 pb-10 md:px-10 md:pb-20"
+          className="mx-auto max-w-300 scroll-mt-24 px-5 pb-10 md:px-10 md:pb-20"
         >
           <Reveal>
             <div className="mb-2 flex flex-wrap items-baseline justify-between gap-3">

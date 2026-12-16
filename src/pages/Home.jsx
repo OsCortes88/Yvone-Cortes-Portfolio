@@ -190,8 +190,9 @@ export default function Home() {
 
         {/* ---------- What I Do ---------- */}
         <section
+          id="services"
           aria-labelledby="services-heading"
-          className="border-y border-line bg-white px-5 py-14 md:px-10 md:py-20"
+          className="scroll-mt-17 border-y border-line bg-white px-5 py-14 md:px-10 md:py-20"
         >
           <div className="mx-auto max-w-300">
             <Reveal>
