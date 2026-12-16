@@ -1,6 +1,7 @@
 import { Film, Minus, Plus } from "lucide-react";
 import ProjectCard from "./ProjectCard";
 import { focusRing, projectCount } from "../../utils/projectHelpers";
+import Reveal from "../Reveal";
 
 /**
  * One accordion row (WAI-ARIA accordion pattern):
@@ -31,7 +32,10 @@ export default function GenreDropdown({ genre, projects, isOpen, onToggle }) {
               isOpen ? "bg-brand text-paper" : "bg-line text-brand"
             }`}
           >
-            <GenreIcon className="h-4.5 w-4.5 md:h-5.5 md:w-5.5" strokeWidth={1.75} />
+            <GenreIcon
+              className="h-4.5 w-4.5 md:h-5.5 md:w-5.5"
+              strokeWidth={1.75}
+            />
           </span>
           <span className="flex-1 font-sans text-[19px] font-medium md:text-[26px]">
             {genre.label}
@@ -39,7 +43,10 @@ export default function GenreDropdown({ genre, projects, isOpen, onToggle }) {
           <span className="font-sans text-xs text-ink-muted md:text-[13px]">
             {projectCount(projects.length)}
           </span>
-          <ToggleIcon aria-hidden="true" className="h-5 w-5 shrink-0 text-brand md:h-6 md:w-6" />
+          <ToggleIcon
+            aria-hidden="true"
+            className="h-5 w-5 shrink-0 text-brand md:h-6 md:w-6"
+          />
         </button>
       </h3>
 
@@ -64,10 +71,15 @@ export default function GenreDropdown({ genre, projects, isOpen, onToggle }) {
             // p-1 keeps focus outlines from being clipped by the overflow.
             <div className="max-h-104 overflow-y-auto md:overscroll-x-contain p-1 pb-6 md:max-h-none md:snap-x md:snap-mandatory md:scroll-pl-16 md:overflow-x-auto md:overflow-y-hidden md:pb-8 md:pl-16">
               <ul className="grid gap-3 md:flex md:gap-5">
-                {projects.map((project) => (
-                  <li key={project.slug} className="md:w-72 md:shrink-0 md:snap-start">
+                {projects.map((project, i) => (
+                  <Reveal
+                    as="li"
+                    delay={(i % projects.length) * 150}
+                    key={project.slug}
+                    className="md:w-72 md:shrink-0 md:snap-start"
+                  >
                     <ProjectCard project={project} />
-                  </li>
+                  </Reveal>
                 ))}
               </ul>
             </div>

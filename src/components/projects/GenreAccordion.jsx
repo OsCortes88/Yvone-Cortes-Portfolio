@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import GenreDropdown from "./GenreDropdown";
+import Reveal from "../Reveal";
 
 /**
  * Owns which genre is open. Only one at a time (Yvone's call).
@@ -29,14 +30,16 @@ export default function GenreAccordion({ genres, projectsByGenre }) {
 
   return (
     <div>
-      {genres.map((genre) => (
-        <GenreDropdown
-          key={genre.id}
-          genre={genre}
-          projects={projectsByGenre[genre.id] ?? []}
-          isOpen={openId === genre.id}
-          onToggle={() => toggle(genre.id)}
-        />
+      {genres.map((genre, i) => (
+        <Reveal delay={(i % genres.length) * 50}>
+          <GenreDropdown
+            key={genre.id}
+            genre={genre}
+            projects={projectsByGenre[genre.id] ?? []}
+            isOpen={openId === genre.id}
+            onToggle={() => toggle(genre.id)}
+          />
+        </Reveal>
       ))}
       <div className="border-t border-line" />
     </div>
