@@ -4,8 +4,6 @@
 // `role` short credit shown in the list (taken from the descriptions).
 // `end`  only for a range of years, e.g. 2016–2020.
 // `slug` optional: links the title to that project's page (see projects.js).
-//
-// TODO: confirm the light wording/grammar cleanups and the roles with Yvone.
 
 /** @type {{ title: string, role: string, start: number, end?: number, description: string, slug?: string }[]} */
 export const filmography = [
@@ -26,7 +24,8 @@ export const filmography = [
     title: "While Standing",
     role: "Editor",
     start: 2022,
-    description: "Edited a non-narrative film using stock footage found on Pexels.",
+    description:
+      "Edited a non-narrative film using stock footage found on Pexels.",
   },
   {
     title: "Ag. Tech Summit",
