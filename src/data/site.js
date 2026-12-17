@@ -3,7 +3,7 @@
 // etc. fetch them from outside the site), so everything builds on SITE_URL.
 
 /** No trailing slash. GitHub Pages hostnames are always lowercase. */
-export const SITE_URL = "https://oscortes88.github.io/Yvone-Cortes-Portfolio";
+export const SITE_URL = "https://yvonec.me";
 
 export const SITE_NAME = "Yvone Cortes";
 
