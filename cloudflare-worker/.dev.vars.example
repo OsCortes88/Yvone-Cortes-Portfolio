@@ -1,0 +1,6 @@
+# Local testing only. Copy this file to .dev.vars (git ignores that one).
+ALLOWED_ORIGINS=http://localhost:5173
+# Cloudflare's public test secret: always passes. Use 2x0000000000000000000000000000000AA to test a failure.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# Any address works here: local runs don't send real email.
+CONTACT_TO=you@example.com
