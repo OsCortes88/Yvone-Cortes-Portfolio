@@ -12,14 +12,14 @@ const ERRORS = {
   send: "That didn't send. Please try again or reach me on LinkedIn.",
 };
 
-// The normal captcha is at least 300px wide, which overflows the card on small phones
-const CAPTCHA_SIZE = window.matchMedia("(max-width: 399px)").matches ? "compact" : "flexible";
+// 1. Only use the small stacked version on very narrow phones (was 399px)
+const CAPTCHA_SIZE = window.matchMedia("(max-width: 359px)").matches ? "compact" : "flexible";
 
 const labelClass = "flex min-w-0 flex-col gap-2 font-sans text-sm font-medium";
 // text-base (16px): iOS Safari zooms the page when a smaller input gets focus.
 // #8a86a8 border: 3:1 contrast, so the edges of the fields are visible.
 const inputClass = `w-full rounded-lg border border-[#8a86a8] bg-paper p-3.5 text-base font-normal text-ink ${focusRing}`;
-const cardClass = "rounded-2xl border border-line bg-white p-6 md:p-9";
+const cardClass = "rounded-2xl border border-line bg-white p-4 sm:p-6 md:p-9";
 
 /** Red star after a label. Hidden from screen readers, which already announce
  *  "required" from the input's own `required` attribute. */
@@ -133,7 +133,6 @@ export default function ContactForm() {
       </label>
 
       <Turnstile
-        className="max-sm:self-center"
         ref={turnstileRef}
         siteKey={TURNSTILE_SITE_KEY}
         onSuccess={(token) => {
