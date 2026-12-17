@@ -18,7 +18,7 @@ export default function Contact() {
       <main className="bg-paper text-ink">
         {/* Phone/tablet: one centered column. lg+: side by side, form wider (1 : 1.4).
             Both cards stretch to the same height, so the left side never looks empty. */}
-        <div className="mx-auto grid max-w-2xl grid-cols-1 gap-6 px-5 py-10 md:px-10 md:py-14 lg:max-w-300 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-8">
+        <div className="mx-auto grid max-w-2xl grid-cols-1 gap-6 px-3 py-10 sm:px-5 md:px-10 md:py-14 lg:max-w-300 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-8">
           {/* Same purple overlay as Home and About, so white text passes contrast */}
           <div
             className="flex flex-col gap-7 rounded-2xl bg-cover bg-center p-6 text-white md:p-9"
