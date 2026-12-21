@@ -14,7 +14,7 @@ import {
   socials,
 } from "../data/site";
 import FilmographyTimeline from "../components/about/FilmographyTimeline";
-import YvoneCortesProfilePic from "../assets/profilePics/yvone-full-profile.png";
+import YvoneCortesProfilePic from "../assets/profilePics/yvone-full-profile.webp";
 
 const resumeUrl = `${import.meta.env.BASE_URL}${RESUME_FILE}`;
 
