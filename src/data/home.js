@@ -66,12 +66,12 @@ export const services = [
   },
   {
     title: "Motion Graphics",
-    body: "Images and graphics don't just make your video petty, but they showcase your personality",
+    body: "images and graphics not only make your video pretty, but they showcase your personality.",
     icon: Sparkles,
   },
   {
     title: "Color & Sound",
-    body: "Let's dive the audience into your world",
+    body: "Let's draw the audience into your world.",
     icon: Palette,
   },
 ];
