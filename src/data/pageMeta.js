@@ -19,24 +19,28 @@ export const pageMeta = {
     path: "/projects",
     description:
       "Featured work from Yvone Cortes, a video editor focused on film and entertainment: short films, music videos, interviews and more.",
+    image: "previews/projects.png",
   },
   about: {
     title: "About",
     path: "/about",
     description:
       "Yvone Cortes is a first-gen video editor at DigitalNEST. Her story, editing toolkit and filmography of short films, documentaries and event videos.",
+    image: "previews/about.png",
   },
   resume: {
     title: "Resume",
     path: "/resume",
     description:
       "Resume of Yvone Cortes, video editor, mentor and content creator. View it online or download the PDF.",
+    image: "previews/resume.png",
   },
   contact: {
     title: "Contact",
     path: "/contact",
     description:
       "Get in touch with Yvone Cortes about video editing roles, freelance projects and collaborations.",
+    image: "previews/contact.png",
   },
 };
 
