@@ -267,7 +267,7 @@ export const projects = [
     // skills: ["TODO", "TODO", "TODO", "TODO"],
     blurb: "​Student edit for some scenes from a film called Vincent. ​",
     summary:
-      "Using the raw footage of the short film, Vincent (2016), I created my own slowed-down version.",
+      "Using the raw footage of the short film Vincent (2016), I created my own slowed-down version.",
     objective:
       "Make my own, emotional motion cut of the first half of the short film, Vincent (2016)",
     myMark: [
