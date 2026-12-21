@@ -14,7 +14,7 @@ import {
   socials,
 } from "../data/site";
 import FilmographyTimeline from "../components/about/FilmographyTimeline";
-import YvoneCortesProfilePic from "../assets/profilePics/yvone-full-profile.png";
+import YvoneCortesProfilePic from "../assets/profilePics/yvone-full-profile.webp";
 
 const resumeUrl = `${import.meta.env.BASE_URL}${RESUME_FILE}`;
 
@@ -80,23 +80,16 @@ export default function About() {
 
             <div className="flex min-w-0 flex-col gap-5 lg:col-start-2 lg:self-start">
               <p className="max-w-2xl text-lg leading-relaxed text-white/90">
-                My interest in film started when I watched for the first time
-                the behind the scenes of Titanic. Watching people put together a
-                world with so much detail pushed me to pursue doing the same.
+                Growing up, I watched countless behind-the-scenes videos of well-known movies. Seeing how talented people can be sparked my passion to do the same. I started making homemade LEGO movies with an old camera with my brother, and later shifted into making videos for my high school’s YouTube channel. I created and starred in many short comedy narratives, showcasing them at local film festivals. 
               </p>
               <p className="max-w-2xl text-lg leading-relaxed text-white/90">
-                In high school I participated in my school's YouTube channel and
-                created many short comedy films, showcasing in local film
-                festivals.
+                In college, I went from working with the camera to spending more time in the post-production phase. I quickly learned the art of video editing and knew that that is what I wanted to do. At the same time, I worked on helping students and also realized that that was another passion of mine.
               </p>
               <p className="max-w-2xl text-lg leading-relaxed text-white/90">
-                Today, I work as DigitalNEST under the BizzNEST branch,
-                continuing my passion in creating a world for people to see
-                while also adding an extra element; making an impact in my
-                community.
+                Now, I look for opportunities that allow me to follow two of my passions: video editing and helping people. 
               </p>
               <p className="max-w-2xl text-lg leading-relaxed text-white/90">
-                Follow me to see my journey!
+                Follow me to see my journey and how far I can go!
               </p>
               {/* Phone: full-width stacked buttons. sm+: side by side. */}
               <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -106,7 +99,7 @@ export default function About() {
                   className={`${heroBtn} bg-white text-brand-hover hover:bg-paper`}
                 >
                   <Download aria-hidden="true" className="h-4 w-4" />
-                  Download résumé
+                  Download resume
                   <span className="sr-only"> (PDF)</span>
                 </a>
                 <Link

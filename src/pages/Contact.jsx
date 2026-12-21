@@ -57,7 +57,7 @@ export default function Contact() {
                   download="Yvone-Cortes-Resume.pdf"
                   className={rowLink}
                 >
-                  <span className={rowLabel}>Download résumé (PDF)</span>
+                  <span className={rowLabel}>Download resume (PDF)</span>
                   <Download aria-hidden="true" className="h-4 w-4" />
                 </a>
               </li>
